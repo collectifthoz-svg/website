@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Collectif Thöz Records, an independent Brussels-based label for avant-garde, experimental and off-center music.">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Collectif Thöz Records</title>
+  <style>
+    /* ---------- Visual identity: edit these variables first ---------- */
+    :root {
+      --paper: #f6f5f2;
+      --ink: #171717;
+      --muted: #555550;
+      --line: #c9c8c3;
+      --accent: #171717;
+      --font: Futura, "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+      --max-width: 1240px;
+      --gutter: clamp(18px, 4vw, 58px);
+      --gap: clamp(14px, 2.4vw, 30px);
+    }
+
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+    img { display: block; max-width: 100%; }
+    [hidden] { display: none !important; }
+    .wrap {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding-inline: var(--gutter);
+    }
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -6rem;
+      padding: 12px;
+      background: var(--ink);
+      color: var(--paper);
+      z-index: 20;
+    }
+    .skip:focus { top: 1rem; }
+
+    /* ---------- Header and navigation ---------- */
+    .site-header { padding-top: clamp(32px, 6vw, 76px); }
+    .header-inner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-block;
+      margin: 0;
+      font-size: clamp(23px, 3.2vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.07em;
+      line-height: 1.05;
+      text-decoration: none;
+    }
+    .navigation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: clamp(15px, 2.2vw, 32px);
+      line-height: 1.2;
+    }
+    .navigation a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--muted);
+      padding: 7px 0;
+      border-bottom: 1px solid transparent;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .navigation a[aria-current="page"],
+    .navigation a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ---------- Catalog and artist grids ---------- */
+    main { padding-block: clamp(25px, 4vw, 50px) 65px; min-height: 64vh; }
+    section + section { margin-top: 40px; }
+    .section-heading {
+      margin: 0 0 20px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .grid {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: calc(var(--gap) * 1.45) var(--gap);
+      align-items: start;
+    }
+    .entry { min-width: 0; }
+    .entry-link { display: block; text-decoration: none; }
+    .artwork {
+      aspect-ratio: 1 / 1;
+      background: #e4e3df;
+      overflow: hidden;
+    }
+    .artwork img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 180ms ease;
+    }
+    .entry-title, .entry-subtitle { display: block; overflow-wrap: anywhere; }
+    .entry-title {
+      margin-top: 9px;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+    .entry-subtitle {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    @media (hover: hover) {
+      .entry-link:hover .artwork img { opacity: .8; }
+      .entry-link:hover .entry-title { text-decoration: underline; text-underline-offset: 3px; }
+    }
+
+    /* ---------- Information ---------- */
+    .info-copy { max-width: 690px; }
+    .info-copy p {
+      font-size: clamp(18px, 2.1vw, 24px);
+      line-height: 1.55;
+      margin: 0 0 1.25em;
+    }
+    .info-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 34px;
+    }
+    .info-links a { text-underline-offset: 4px; }
+
+    .footer {
+      padding-block: 20px 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .header-inner { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-inner { padding-bottom: 14px; }
+      .navigation { gap: 20px; }
+      .navigation a { font-size: 15px; }
+      .entry-title { font-size: 14px; }
+      .entry-subtitle { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <div class="header-inner">
+      <a class="brand" href="#catalog">Collectif Thöz Records</a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#catalog" data-page="catalog" aria-current="page">catalog</a>
+        <a href="#artists" data-page="artists">artists</a>
+        <a href="https://collectifthoz.bandcamp.com/">shop</a>
+        <a href="#info" data-page="info">info</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <!-- CATALOG: newest first, in the same order as Bandcamp.
+         To add a release, copy the first li.entry block and edit its
+         album URL, artwork URL, title and artist. -->
+    <section id="catalog" aria-labelledby="catalog-heading">
+      <h1 class="section-heading" id="catalog-heading">Catalog</h1>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/nine-and-half-short-songs-for-midi-keyboard?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2453196807_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
+              <span class="entry-title">Nine and half short songs for midi keyboard</span>
+              <span class="entry-subtitle">Théo Zipper</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/decorum-ii?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0629542090_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
+              <span class="entry-title">DECORUM II</span>
+              <span class="entry-subtitle">Brice Clausse, Théo Zipper &amp; Fred Becker</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/structures?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a4032404595_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
+              <span class="entry-title">Structures</span>
+              <span class="entry-subtitle">Erik Vermeulen &amp; Simon Groppe</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://manuelhermia.bandcamp.com/album/common-ispeity?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2382661416_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
+              <span class="entry-title">Common Ispeity</span>
+              <span class="entry-subtitle">Manuel Hermia, Théo Zipper, Diogo Alexandre</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://aristidedagostino.bandcamp.com/album/dernier-tour-de-piste?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1370244493_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Dernier tour de piste</span>
+              <span class="entry-subtitle">Aristide d&#x27;Agostino</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://o-v-a.bandcamp.com/album/depuis-le-fil?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0090265021_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Depuis le fil</span>
+              <span class="entry-subtitle">OVA</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/dancing-souls?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2445295003_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Dancing Souls</span>
+              <span class="entry-subtitle">Manuel Hermia &amp; Théo Zipper</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/ritual-for-the-orphans-of-grace?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1771024347_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Ritual for the Orphans of Grace</span>
+              <span class="entry-subtitle">Théo Zipper</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/decorum?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0182640408_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">DECORUM</span>
+              <span class="entry-subtitle">Brice Clausse &amp; Théo Zipper</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/les-moutons-noirs?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1432869045_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Les Moutons Noirs</span>
+              <span class="entry-subtitle">Pierre-Antoine Savoyat &amp; Simon Groppe</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/les-damn-s-les-parques?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2271740552_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Les Damnés | Les Parques</span>
+              <span class="entry-subtitle">Simon Groppe (feat. Manuel Hermia, Lynn Cassiers, Arnaud Edel, Théo Zipper, Diogo Alexandre)</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://damienbrassart.bandcamp.com/album/rivi-res?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a3305413558_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Rivières</span>
+              <span class="entry-subtitle">Damien Brassart (feat. Jim Monneau, Diogo Alexandre)</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/liturgies?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1900379501_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Liturgies</span>
+              <span class="entry-subtitle">Théo Zipper (feat. Aristide d&#x27;Agostino, Abel Jednak, Simon Groppe, Lucas Vanderputten)</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/roturi-re-acide?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a3784247095_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Roturière Acide</span>
+              <span class="entry-subtitle">Théo Zipper</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/live-at-r-sonuances?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1673534361_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Live at Résonuances</span>
+              <span class="entry-subtitle">Fred Raby &amp; Théo Zipper</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/farmers?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0796325465_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Farmers</span>
+              <span class="entry-subtitle">Simon Groppe (feat. Manolo Cabras, Marek Patrman)</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/live-at-walter?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1367681664_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Live at Walter</span>
+              <span class="entry-subtitle">Simon Groppe</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/live-at-the-music-village?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0215750267_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Live at The Music Village</span>
+              <span class="entry-subtitle">Théo Zipper &amp; Sauvage</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/momente?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1442411661_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Momente</span>
+              <span class="entry-subtitle">Simon Groppe</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/live-at-jazz-station?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0353546522_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Live at Jazz Station</span>
+              <span class="entry-subtitle">Théo Zipper &amp; Sauvage</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/album/promenade-solitaire?label=1517437216&amp;tab=music">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1459525913_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Promenade Solitaire</span>
+              <span class="entry-subtitle">Théo Zipper</span>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <!-- ARTISTS: edit or add entries in this list. -->
+    <section id="artists" aria-labelledby="artists-heading">
+      <h1 class="section-heading" id="artists-heading">Artists</h1>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="https://theozipper.bandcamp.com/?label=1517437216&amp;tab=artists">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/0049310404_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Théo Zipper</span>
+              <span class="entry-subtitle">Brussels, Belgium</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://simongroppe.bandcamp.com/?label=1517437216&amp;tab=artists">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/0041719902_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Simon Groppe</span>
+              <span class="entry-subtitle">Brussels, Belgium</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://manuelhermia.bandcamp.com/?label=1517437216&amp;tab=artists">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/0013167641_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Manuel Hermia</span>
+              <span class="entry-subtitle">Brussels, Belgium</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://damienbrassart.bandcamp.com/?label=1517437216&amp;tab=artists">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/0041898319_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Damien Brassart</span>
+              <span class="entry-subtitle">Belgium</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://o-v-a.bandcamp.com/?label=1517437216&amp;tab=artists">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/0044281738_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">OVA</span>
+              <span class="entry-subtitle">France</span>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="https://aristidedagostino.bandcamp.com/?label=1517437216&amp;tab=artists">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/0035641737_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Aristide d&#x27;Agostino</span>
+              <span class="entry-subtitle">Le Mans, France</span>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <!-- INFO: label statement and verified public links. -->
+    <section id="info" aria-labelledby="info-heading">
+      <h1 class="section-heading" id="info-heading">Info</h1>
+      <div class="info-copy">
+        <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe, Collectif Thöz Records is a Brussels-based non-profit association.</p>
+        <p>Operating as a structure for mutual support, artistic exchange and resistance, the label advocates collective action and solidarity to bring avant-garde, experimental and off-center music to light and give it greater visibility.</p>
+      </div>
+      <div class="info-links">
+        <a href="https://collectifthoz.bandcamp.com/contact?b=1517437216&amp;n=Collectif%20Th%C3%B6z%20Records">Contact</a>
+        <a href="https://www.instagram.com/collectifthoz/">Instagram</a>
+        <a href="https://www.youtube.com/@collectifthoz">YouTube</a>
+        <a href="https://collectifthoz.bandcamp.com/">Bandcamp</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer class="footer">Collectif Thöz Records · Brussels, Belgium</footer>
+  </div>
+
+  <script>
+    /* Navigation: URL hashes work on GitHub Pages, with browser back/forward.
+       If JavaScript is unavailable, the sections remain readable as anchors. */
+    const pages = ["catalog", "artists", "info"];
+    const navLinks = document.querySelectorAll(".navigation [data-page]");
+    const headings = { catalog: "Catalog", artists: "Artists", info: "Info" };
+
+    function showPage() {
+      const hash = window.location.hash.slice(1);
+      const current = pages.includes(hash) ? hash : "catalog";
+
+      pages.forEach(page => {
+        document.getElementById(page).hidden = page !== current;
+      });
+      navLinks.forEach(link => {
+        if (link.dataset.page === current) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+      document.title = headings[current] + " | Collectif Thöz Records";
+    }
+
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#main") return;
+      showPage();
+      window.scrollTo(0, 0);
+    });
+    showPage();
+
+    /* If a remote artwork is temporarily unavailable, its title and link
+       remain available instead of showing a broken-image icon. */
+    document.querySelectorAll(".artwork img").forEach(img => {
+      function hideBrokenArtwork() {
+        img.style.visibility = "hidden";
+      }
+      img.addEventListener("error", hideBrokenArtwork, { once: true });
+      if (img.complete && img.naturalWidth === 0) hideBrokenArtwork();
+    });
+  </script>
+</body>
+</html>
