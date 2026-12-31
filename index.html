@@ -286,13 +286,67 @@
       .artist-name-list a { font-size: clamp(25px, 7.5vw, 42px); padding: .13em 0; line-height: 1.04; }
     }
     .press-translation { color: var(--muted); font-size: 12px; }
+    /* ---------- V5: logo-only home page ---------- */
+    body.home-view {
+      --paper: #070707;
+      --ink: #fafafa;
+      --muted: #ababab;
+      --line: #333;
+      --accent: #fff;
+      color-scheme: dark;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.home-view .site-header { flex: 0 0 auto; }
+    body.home-view main {
+      display: flex;
+      flex: 1 0 auto;
+      flex-direction: column;
+      min-height: 0;
+      padding-block: 0;
+    }
+    body.home-view .site-footer-wrap { display: none; }
+    #home {
+      background: #070707;
+      display: grid;
+      flex: 1 0 auto;
+      place-items: center;
+      padding: clamp(24px, 4vw, 48px) 0;
+      margin-top: 0;
+    }
+    .home-logo {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      width: min(86vw, 67vh, 590px);
+      width: min(86vw, 67svh, 590px);
+      max-width: 100%;
+      aspect-ratio: 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      outline-offset: -3px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .home-logo:disabled { cursor: default; }
+    .home-logo:focus-visible { outline: 1px solid var(--muted); }
+    .home-logo-visual { display: block; width: 100%; height: 100%; }
+    @media (max-width: 540px) {
+      body.home-view .site-header { padding-top: 28px; }
+      #home { padding-block: 22px; }
+      .home-logo { width: min(88vw, 61vh, 590px); width: min(88vw, 61svh, 590px); }
+    }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <div class="header-inner">
-      <a class="brand" href="#catalog">Thöz Records</a>
+      <a class="brand" href="#home" data-page="home">Thöz Records</a>
       <nav class="navigation" aria-label="Main navigation">
         <a href="#catalog" data-page="catalog" aria-current="page">catalog</a>
         <a href="#artists" data-page="artists">artists</a>
@@ -304,6 +358,17 @@
   </header>
 
   <main class="wrap" id="main">
+    <!-- HOME: the original logo, traced as vector contours and extruded in 3D. -->
+    <section id="home" aria-label="Home" data-title="Home">
+      <button id="home-logo" class="home-logo" type="button" aria-label="Thöz Records logo" title="Thöz Records" disabled>
+        <svg id="home-fallback" class="home-logo-visual" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+          <path fill="#ffffff" fill-rule="evenodd" d="M317.19 160.67 L328.87 160.14 L340.86 160.14 L352.57 160.63 L363.70 161.73 L374.33 163.33 L384.42 165.47 L393.93 168.19 L402.93 171.42 L411.55 175.03 L419.79 179.01 L427.68 183.36 L435.23 188.04 L442.43 193.06 L449.26 198.45 L455.80 204.15 L462.07 210.10 L467.99 216.42 L473.60 223.03 L478.84 230.01 L483.70 237.39 L488.19 245.12 L492.30 253.25 L496.07 261.70 L499.43 270.57 L502.37 279.86 L504.85 289.61 L506.88 299.80 L508.62 310.30 L510.03 321.11 L510.90 332.47 L511.22 344.35 L511.16 356.39 L510.67 368.12 L509.68 379.36 L508.34 390.25 L506.56 400.69 L504.27 410.63 L501.67 420.25 L498.79 429.60 L495.52 438.57 L491.85 447.12 L487.82 455.32 L483.52 463.25 L478.91 470.86 L473.95 478.13 L468.71 485.12 L463.18 491.82 L457.32 498.19 L451.19 504.29 L444.74 510.07 L437.81 515.37 L430.50 520.28 L422.98 524.99 L415.27 529.51 L407.38 533.84 L399.23 537.93 L390.74 541.67 L381.99 545.15 L372.97 548.35 L363.56 551.17 L353.73 553.57 L343.51 555.57 L332.97 557.25 L322.06 558.46 L310.80 558.99 L299.43 559.03 L288.00 558.67 L276.84 557.71 L266.28 556.06 L256.32 553.79 L246.79 551.09 L237.64 548.01 L228.90 544.53 L220.55 540.65 L212.55 536.42 L204.91 531.83 L197.69 526.82 L190.89 521.40 L184.48 515.58 L178.35 509.48 L172.48 503.12 L166.95 496.42 L161.72 489.42 L156.82 482.10 L152.29 474.39 L148.17 466.29 L144.45 457.78 L141.06 448.94 L138.02 439.76 L135.40 430.14 L133.23 420.08 L131.44 409.64 L130.03 398.83 L129.14 387.49 L128.79 375.64 L128.83 363.60 L129.31 351.86 L130.30 340.63 L131.65 329.75 L133.41 319.27 L135.60 309.24 L138.10 299.51 L140.95 290.13 L144.13 281.09 L147.65 272.37 L151.53 264.03 L155.75 256.02 L160.29 248.34 L165.20 241.02 L170.43 234.01 L175.96 227.32 L181.87 221.00 L188.14 215.04 L194.65 209.32 L201.33 203.77 L208.31 198.53 L215.66 193.65 L223.33 189.09 L231.35 184.88 L239.60 180.91 L248.04 177.12 L256.81 173.66 L266.00 170.61 L275.53 167.92 L285.39 165.56 L295.62 163.56 L306.17 161.88Z M448.89 376.71 L449.28 367.50 L449.44 358.15 L449.26 348.82 L448.81 339.67 L448.18 330.68 L447.27 321.97 L446.08 313.54 L444.71 305.29 L443.12 297.26 L441.18 289.58 L439.04 282.10 L436.78 274.74 L434.31 267.59 L431.50 260.78 L428.44 254.22 L425.16 247.89 L421.67 241.76 L417.93 235.88 L413.84 230.34 L409.53 225.03 L405.04 219.90 L400.26 215.07 L395.05 210.65 L389.49 206.59 L383.66 202.80 L377.55 199.30 L371.12 196.11 L364.33 193.28 L357.13 190.86 L349.56 188.81 L341.71 187.04 L333.52 185.61 L324.84 184.71 L315.94 184.35 L307.53 184.76 L299.95 186.37 L292.93 188.86 L286.22 191.76 L279.77 194.93 L273.55 198.33 L267.58 201.98 L261.93 205.95 L256.56 210.20 L251.32 214.58 L246.18 219.06 L241.25 223.75 L236.62 228.74 L232.24 233.98 L228.08 239.44 L224.10 245.08 L220.25 250.85 L216.61 256.83 L213.25 263.08 L210.11 269.56 L207.15 276.23 L204.39 283.09 L201.81 290.12 L199.47 297.40 L197.46 305.01 L195.66 312.84 L193.98 320.77 L192.52 328.93 L191.44 337.47 L190.78 346.43 L190.51 355.77 L190.51 365.27 L190.77 374.61 L191.37 383.63 L192.18 392.44 L193.08 401.16 L194.09 409.77 L195.32 418.16 L196.89 426.21 L198.82 433.90 L200.96 441.38 L203.17 448.79 L205.49 456.08 L208.13 463.06 L211.09 469.73 L214.19 476.25 L217.54 482.52 L221.21 488.47 L225.12 494.18 L229.19 499.72 L233.60 504.94 L238.41 509.74 L243.54 514.23 L248.92 518.47 L254.61 522.40 L260.65 525.98 L267.03 529.22 L273.83 532.04 L281.05 534.44 L288.66 536.44 L296.60 538.12 L305.02 539.33 L314.09 539.86 L323.47 539.86 L332.53 539.33 L340.93 538.10 L348.78 536.34 L356.23 534.17 L363.23 531.55 L369.81 528.51 L376.04 525.12 L381.94 521.40 L387.48 517.32 L392.76 512.98 L397.79 508.39 L402.48 503.46 L406.88 498.24 L411.04 492.77 L414.96 487.08 L418.64 481.14 L422.01 474.89 L425.25 468.51 L428.38 462.02 L431.24 455.26 L433.90 448.30 L436.46 441.24 L438.83 434.00 L440.95 426.49 L442.83 418.75 L444.48 410.78 L446.03 402.71 L447.39 394.46 L448.33 385.77Z M257.33 80.92 L263.61 80.52 L269.84 81.27 L275.33 83.04 L279.97 85.68 L283.79 89.15 L286.84 93.38 L289.19 98.30 L290.78 103.86 L291.36 109.89 L290.73 115.88 L288.98 121.27 L286.31 125.88 L282.92 129.77 L278.77 132.90 L273.87 135.27 L268.31 136.86 L262.29 137.44 L256.32 136.79 L250.95 135.02 L246.32 132.37 L242.41 129.00 L239.28 124.85 L236.90 119.96 L235.31 114.40 L234.73 108.37 L235.33 102.36 L237.01 96.89 L239.60 92.21 L243.02 88.35 L247.11 85.15 L251.80 82.57Z M372.09 80.93 L378.34 80.57 L384.54 81.36 L390.08 83.08 L394.81 85.62 L398.81 88.91 L402.08 92.92 L404.55 97.72 L406.06 103.36 L406.39 109.64 L405.57 115.82 L403.76 121.26 L401.10 125.88 L397.70 129.77 L393.55 132.90 L388.65 135.27 L383.10 136.86 L377.08 137.44 L371.11 136.79 L365.73 135.02 L361.10 132.37 L357.20 129.00 L354.06 124.85 L351.68 119.96 L350.09 114.40 L349.52 108.38 L350.16 102.41 L351.94 97.03 L354.58 92.40 L357.92 88.46 L361.92 85.18 L366.58 82.57Z"/>
+        </svg>
+        <canvas id="home-canvas" class="home-logo-visual" width="640" height="640" aria-hidden="true" hidden></canvas>
+      </button>
+    </section>
+
+
     <!-- CATALOG: newest first, in the same order as Bandcamp.
          To add a release, copy the first li.entry block and edit its
          album page link, artwork URL, title, artist and date.
@@ -1711,27 +1776,195 @@ Executive Producer: Théo Zipper</p>
     </section>
   </main>
 
-  <div class="wrap">
+  <div class="wrap site-footer-wrap">
     <footer class="footer">Thöz Records · Brussels, Belgium</footer>
   </div>
 
   <script>
     /* Navigation: URL hashes work on GitHub Pages, with browser back/forward.
        If JavaScript is unavailable, the sections remain readable as anchors. */
+    /* Homepage: a real extruded mesh, traced from the supplied vector contours.
+       No external 3D library, video, audio or image file is required. */
+    function createHomeAnimation() {
+      const button = document.getElementById("home-logo");
+      const canvas = document.getElementById("home-canvas");
+      const fallback = document.getElementById("home-fallback");
+      if (!button || !canvas || !fallback) return { setActive() {} };
+      const ctx = canvas.getContext("2d", { alpha: true });
+      if (!ctx) return { setActive() {} };
+      const rings = [[[-2.81,-159.33],[8.87,-159.86],[20.86,-159.86],[32.57,-159.37],[43.7,-158.27],[54.33,-156.67],[64.42,-154.53],[73.93,-151.81],[82.93,-148.58],[91.55,-144.97],[99.79,-140.99],[107.68,-136.64],[115.23,-131.96],[122.43,-126.94],[129.26,-121.55],[135.8,-115.85],[142.07,-109.9],[147.99,-103.58],[153.6,-96.97],[158.84,-89.99],[163.7,-82.61],[168.19,-74.88],[172.3,-66.75],[176.07,-58.3],[179.43,-49.43],[182.37,-40.14],[184.85,-30.39],[186.88,-20.2],[188.62,-9.7],[190.03,1.11],[190.9,12.47],[191.22,24.35],[191.16,36.39],[190.67,48.12],[189.68,59.36],[188.34,70.25],[186.56,80.69],[184.27,90.63],[181.67,100.25],[178.79,109.6],[175.52,118.57],[171.85,127.12],[167.82,135.32],[163.52,143.25],[158.91,150.86],[153.95,158.13],[148.71,165.12],[143.18,171.82],[137.32,178.19],[131.19,184.29],[124.74,190.07],[117.81,195.37],[110.5,200.28],[102.98,204.99],[95.27,209.51],[87.38,213.84],[79.23,217.93],[70.74,221.67],[61.99,225.15],[52.97,228.35],[43.56,231.17],[33.73,233.57],[23.51,235.57],[12.97,237.25],[2.06,238.46],[-9.2,238.99],[-20.57,239.03],[-32.0,238.67],[-43.16,237.71],[-53.72,236.06],[-63.68,233.79],[-73.21,231.09],[-82.36,228.01],[-91.1,224.53],[-99.45,220.65],[-107.45,216.42],[-115.09,211.83],[-122.31,206.82],[-129.11,201.4],[-135.52,195.58],[-141.65,189.48],[-147.52,183.12],[-153.05,176.42],[-158.28,169.42],[-163.18,162.1],[-167.71,154.39],[-171.83,146.29],[-175.55,137.78],[-178.94,128.94],[-181.98,119.76],[-184.6,110.14],[-186.77,100.08],[-188.56,89.64],[-189.97,78.83],[-190.86,67.49],[-191.21,55.64],[-191.17,43.6],[-190.69,31.86],[-189.7,20.63],[-188.35,9.75],[-186.59,-0.73],[-184.4,-10.76],[-181.9,-20.49],[-179.05,-29.87],[-175.87,-38.91],[-172.35,-47.63],[-168.47,-55.97],[-164.25,-63.98],[-159.71,-71.66],[-154.8,-78.98],[-149.57,-85.99],[-144.04,-92.68],[-138.13,-99.0],[-131.86,-104.96],[-125.35,-110.68],[-118.67,-116.23],[-111.69,-121.47],[-104.34,-126.35],[-96.67,-130.91],[-88.65,-135.12],[-80.4,-139.09],[-71.96,-142.88],[-63.19,-146.34],[-54.0,-149.39],[-44.47,-152.08],[-34.61,-154.44],[-24.38,-156.44],[-13.83,-158.12]],[[128.89,56.71],[129.28,47.5],[129.44,38.15],[129.26,28.82],[128.81,19.67],[128.18,10.68],[127.27,1.97],[126.08,-6.46],[124.71,-14.71],[123.12,-22.74],[121.18,-30.42],[119.04,-37.9],[116.78,-45.26],[114.31,-52.41],[111.5,-59.22],[108.44,-65.78],[105.16,-72.11],[101.67,-78.24],[97.93,-84.12],[93.84,-89.66],[89.53,-94.97],[85.04,-100.1],[80.26,-104.93],[75.05,-109.35],[69.49,-113.41],[63.66,-117.2],[57.55,-120.7],[51.12,-123.89],[44.33,-126.72],[37.13,-129.14],[29.56,-131.19],[21.71,-132.96],[13.52,-134.39],[4.84,-135.29],[-4.06,-135.65],[-12.47,-135.24],[-20.05,-133.63],[-27.07,-131.14],[-33.78,-128.24],[-40.23,-125.07],[-46.45,-121.67],[-52.42,-118.02],[-58.07,-114.05],[-63.44,-109.8],[-68.68,-105.42],[-73.82,-100.94],[-78.75,-96.25],[-83.38,-91.26],[-87.76,-86.02],[-91.92,-80.56],[-95.9,-74.92],[-99.75,-69.15],[-103.39,-63.17],[-106.75,-56.92],[-109.89,-50.44],[-112.85,-43.77],[-115.61,-36.91],[-118.19,-29.88],[-120.53,-22.6],[-122.54,-14.99],[-124.34,-7.16],[-126.02,0.77],[-127.48,8.93],[-128.56,17.47],[-129.22,26.43],[-129.49,35.77],[-129.49,45.27],[-129.23,54.61],[-128.63,63.63],[-127.82,72.44],[-126.92,81.16],[-125.91,89.77],[-124.68,98.16],[-123.11,106.21],[-121.18,113.9],[-119.04,121.38],[-116.83,128.79],[-114.51,136.08],[-111.87,143.06],[-108.91,149.73],[-105.81,156.25],[-102.46,162.52],[-98.79,168.47],[-94.88,174.18],[-90.81,179.72],[-86.4,184.94],[-81.59,189.74],[-76.46,194.23],[-71.08,198.47],[-65.39,202.4],[-59.35,205.98],[-52.97,209.22],[-46.17,212.04],[-38.95,214.44],[-31.34,216.44],[-23.4,218.12],[-14.98,219.33],[-5.91,219.86],[3.47,219.86],[12.53,219.33],[20.93,218.1],[28.78,216.34],[36.23,214.17],[43.23,211.55],[49.81,208.51],[56.04,205.12],[61.94,201.4],[67.48,197.32],[72.76,192.98],[77.79,188.39],[82.48,183.46],[86.88,178.24],[91.04,172.77],[94.96,167.08],[98.64,161.14],[102.01,154.89],[105.25,148.51],[108.38,142.02],[111.24,135.26],[113.9,128.3],[116.46,121.24],[118.83,114.0],[120.95,106.49],[122.83,98.75],[124.48,90.78],[126.03,82.71],[127.39,74.46],[128.33,65.77]],[[-62.67,-239.08],[-56.39,-239.48],[-50.16,-238.73],[-44.67,-236.96],[-40.03,-234.32],[-36.21,-230.85],[-33.16,-226.62],[-30.81,-221.7],[-29.22,-216.14],[-28.64,-210.11],[-29.27,-204.12],[-31.02,-198.73],[-33.69,-194.12],[-37.08,-190.23],[-41.23,-187.1],[-46.13,-184.73],[-51.69,-183.14],[-57.71,-182.56],[-63.68,-183.21],[-69.05,-184.98],[-73.68,-187.63],[-77.59,-191.0],[-80.72,-195.15],[-83.1,-200.04],[-84.69,-205.6],[-85.27,-211.63],[-84.67,-217.64],[-82.99,-223.11],[-80.4,-227.79],[-76.98,-231.65],[-72.89,-234.85],[-68.2,-237.43]],[[52.09,-239.07],[58.34,-239.43],[64.54,-238.64],[70.08,-236.92],[74.81,-234.38],[78.81,-231.09],[82.08,-227.08],[84.55,-222.28],[86.06,-216.64],[86.39,-210.36],[85.57,-204.18],[83.76,-198.74],[81.1,-194.12],[77.7,-190.23],[73.55,-187.1],[68.65,-184.73],[63.1,-183.14],[57.08,-182.56],[51.11,-183.21],[45.73,-184.98],[41.1,-187.63],[37.2,-191.0],[34.06,-195.15],[31.68,-200.04],[30.09,-205.6],[29.52,-211.62],[30.16,-217.59],[31.94,-222.97],[34.58,-227.6],[37.92,-231.54],[41.92,-234.82],[46.58,-237.43]]];
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const scratch = document.createElement("canvas");
+      const scratchCtx = scratch.getContext("2d");
+      const PERIOD = 18;        // seconds per full revolution
+      const HALF_DEPTH = 20;    // 40-unit extrusion
+      const PITCH = -0.085;
+      const cp = Math.cos(PITCH), sp = Math.sin(PITCH);
+      const segments = [];
+      rings.forEach((ring, ri) => {
+        ring.forEach((p, i) => {
+          const j = (i + 1) % ring.length;
+          const q = ring[j];
+          const dx = q[0] - p[0], dy = q[1] - p[1];
+          const length = Math.hypot(dx, dy) || 1;
+          segments.push({ ri, i, j, nx: dy / length, ny: -dx / length });
+        });
+      });
+      let active = false;
+      let paused = false;
+      let raf = 0;
+      let last = 0;
+      let elapsed = 0;
+      let pixelScale = 1;
+
+      function resize() {
+        const size = Math.max(1, Math.min(1400, Math.round(button.clientWidth * Math.min(window.devicePixelRatio || 1, 2))));
+        if (canvas.width !== size || canvas.height !== size) {
+          canvas.width = canvas.height = size;
+        }
+        pixelScale = size / 640;
+      }
+      function paintPath(points, color, outline) {
+        ctx.beginPath();
+        points.forEach(ring => {
+          ctx.moveTo(ring[0][0], ring[0][1]);
+          for (let i = 1; i < ring.length; i++) ctx.lineTo(ring[i][0], ring[i][1]);
+          ctx.closePath();
+        });
+        ctx.fillStyle = color;
+        ctx.fill("evenodd");
+        if (outline) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 0.6;
+          ctx.lineJoin = "round";
+          ctx.stroke();
+        }
+      }
+      function gray(n) {
+        const v = Math.max(0, Math.min(255, Math.round(n)));
+        return "rgb(" + v + "," + v + "," + v + ")";
+      }
+      function render(time, allowGlitch) {
+        ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
+        ctx.clearRect(0, 0, 640, 640);
+        const angle = 0.16 + time * (Math.PI * 2 / PERIOD);
+        const co = Math.cos(angle), si = Math.sin(angle);
+        // Perspective projection of front and rear extruded contour vertices.
+        const project = (point, z) => {
+          const x = point[0] * co + z * si;
+          const z1 = -point[0] * si + z * co;
+          const y = point[1] * cp - z1 * sp;
+          const depth = point[1] * sp + z1 * cp;
+          const factor = 1650 / (1650 - depth);
+          return [320 + x * factor, 320 + y * factor, depth];
+        };
+        const front = rings.map(r => r.map(p => project(p, HALF_DEPTH)));
+        const back = rings.map(r => r.map(p => project(p, -HALF_DEPTH)));
+        const near = co >= 0 ? front : back;
+        const far = co >= 0 ? back : front;
+        paintPath(far, gray(153), false);
+
+        // Only outward-facing side walls are visible. Sort by camera depth,
+        // including the inward-facing wall of the O's hole.
+        const walls = [];
+        for (const seg of segments) {
+          const nx = seg.nx * co;
+          const ny = seg.ny * cp + seg.nx * si * sp;
+          const nz = seg.ny * sp - seg.nx * si * cp;
+          if (nz < -0.014) continue;
+          const a = front[seg.ri][seg.i], b = front[seg.ri][seg.j];
+          const c = back[seg.ri][seg.j], d = back[seg.ri][seg.i];
+          const light = Math.max(0, nx * -0.38 + ny * -0.58 + nz * 0.66);
+          const shade = 118 + 91 * light;
+          walls.push({ quad: [a, b, c, d], z: (a[2] + b[2] + c[2] + d[2]) / 4, color: gray(shade) });
+        }
+        walls.sort((a, b) => a.z - b.z);
+        for (const wall of walls) paintPath([wall.quad], wall.color, true);
+        paintPath(near, gray(242 + Math.abs(co) * 12), false);
+
+        // An occasional, very small monochrome horizontal displacement.
+        // Each event lasts about 0.12 s, and never flashes the full screen.
+        const cycle = time % 9.1;
+        if (allowGlitch && scratchCtx && cycle >= 8.86 && cycle < 8.98) {
+          const nth = Math.floor(time / 9.1);
+          const y = Math.round((210 + (nth % 3) * 67) * pixelScale);
+          const height = Math.max(2, Math.round(7 * pixelScale));
+          const shift = Math.round((nth % 2 ? -3 : 3) * pixelScale);
+          scratch.width = canvas.width;
+          scratch.height = height;
+          scratchCtx.clearRect(0, 0, scratch.width, height);
+          scratchCtx.drawImage(canvas, 0, y, canvas.width, height, 0, 0, canvas.width, height);
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, y, canvas.width, height);
+          ctx.drawImage(scratch, shift, y);
+          ctx.restore();
+        }
+      }
+      function stop() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+      }
+      function still() {
+        if (!active) return;
+        resize();
+        render(elapsed, false);
+        canvas.hidden = false;
+        fallback.hidden = true;
+      }
+      function frame(now) {
+        raf = 0;
+        if (!active || paused || reduced.matches || document.hidden) { last = 0; return; }
+        if (last) elapsed += Math.min((now - last) / 1000, 0.06);
+        last = now;
+        render(elapsed, true);
+        raf = requestAnimationFrame(frame);
+      }
+      function sync() {
+        stop();
+        if (!active) return;
+        button.disabled = reduced.matches;
+        button.setAttribute("aria-label", reduced.matches ? "Thöz Records logo" : "Pause logo animation");
+        button.setAttribute("aria-pressed", String(paused));
+        button.title = reduced.matches ? "Thöz Records" : "Pause / resume logo animation";
+        still();
+        if (!paused && !reduced.matches && !document.hidden) raf = requestAnimationFrame(frame);
+      }
+      button.addEventListener("click", () => { if (!reduced.matches) { paused = !paused; sync(); } });
+      window.addEventListener("resize", still, { passive: true });
+      document.addEventListener("visibilitychange", sync);
+      if (typeof reduced.addEventListener === "function") reduced.addEventListener("change", sync);
+      else if (typeof reduced.addListener === "function") reduced.addListener(sync);
+      return {
+        setActive(value) {
+          active = value;
+          if (active) sync(); else stop();
+        }
+      };
+    }
+
+    const homeAnimation = createHomeAnimation();
     const pageSections = Array.from(document.querySelectorAll("main > section"));
     const navLinks = document.querySelectorAll(".navigation [data-page]");
     const podcastFrames = document.querySelectorAll("#podcast iframe");
     const albumFrames = document.querySelectorAll(".bandcamp-player");
-    const headings = { catalog: "Catalog", artists: "Artists", podcast: "Thöz Listening Sessions", info: "Info" };
+    const headings = { home: "Home", catalog: "Catalog", artists: "Artists", podcast: "Thöz Listening Sessions", info: "Info" };
 
     function showPage() {
       const hash = window.location.hash.slice(1);
-      const current = pageSections.find(section => section.id === hash) || document.getElementById("catalog");
+      const current = pageSections.find(section => section.id === hash) || document.getElementById("home");
       const navPage = current.classList.contains("album-page") ? "catalog" : current.classList.contains("artist-page") ? "artists" : current.id;
 
       pageSections.forEach(section => {
         section.hidden = section !== current;
       });
+      const isHome = current.id === "home";
+      document.body.classList.toggle("home-view", isHome);
+      homeAnimation.setActive(isHome);
+      const brand = document.querySelector(".brand");
+      if (isHome) brand.setAttribute("aria-current", "page");
+      else brand.removeAttribute("aria-current");
       navLinks.forEach(link => {
         if (link.dataset.page === navPage) {
           link.setAttribute("aria-current", "page");
@@ -1753,7 +1986,8 @@ Executive Producer: Théo Zipper</p>
           frame.removeAttribute("src");
         }
       });
-      document.title = (current.dataset.title || headings[current.id] || "Thöz Records") + " | Thöz Records";
+      document.title = isHome ? "Thöz Records" : (current.dataset.title || headings[current.id] || "Thöz Records") + " | Thöz Records";
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", isHome ? "#070707" : "#f6f5f2");
     }
 
     window.addEventListener("hashchange", () => {
