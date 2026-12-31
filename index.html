@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Collectif Thöz Records, an independent Brussels-based label for avant-garde, experimental and off-center music.">
+  <meta name="description" content="Thöz Records, an independent Brussels-based label for avant-garde, experimental and off-center music.">
   <meta name="theme-color" content="#f6f5f2">
-  <title>Collectif Thöz Records</title>
+  <title>Thöz Records</title>
   <style>
     /* ---------- Visual identity: edit these variables first ---------- */
     :root {
@@ -143,8 +143,9 @@
     /* ---------- Information ---------- */
     .info-copy { max-width: 690px; }
     .info-copy p {
-      font-size: clamp(18px, 2.1vw, 24px);
-      line-height: 1.55;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.6;
       margin: 0 0 1.25em;
     }
     .info-links {
@@ -177,17 +178,100 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
     }
+
+
+    /* ---------- V2: release dates, album pages and podcast ---------- */
+    .entry-date {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+      font-weight: 400;
+    }
+    .album-page, .artist-page, #podcast { margin-top: 0; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: var(--muted);
+      text-underline-offset: 3px;
+      font-size: 13px;
+    }
+    .album-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 65px);
+      align-items: start;
+    }
+    .album-cover-column { min-width: 0; }
+    .album-artwork { max-width: 350px; }
+    .album-buy { margin-top: 15px; }
+    .album-buy p { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 10px 0; }
+    .bandcamp-link { font-size: 14px; text-underline-offset: 4px; }
+    .album-details { min-width: 0; max-width: 690px; }
+    .album-title {
+      margin: 0 0 8px;
+      font-size: clamp(23px, 3.2vw, 36px);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+    .album-artist { margin: 0 0 6px; font-size: 17px; line-height: 1.4; }
+    .album-meta { margin: 0 0 28px; color: var(--muted); font-size: 13px; }
+    .album-block { margin: 24px 0; }
+    .album-block h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+    .album-block p { font-size: 14px; line-height: 1.55; margin: 0 0 10px; }
+    .plain-list, .press-list { margin: 0; padding: 0; list-style: none; }
+    .plain-list li { font-size: 14px; line-height: 1.5; margin: 2px 0; }
+    .plain-list.numbered { padding-left: 1.5em; list-style: decimal; }
+    .press-list li { margin: 0 0 18px; }
+    .press-list .press-source { font-weight: 600; margin-bottom: 4px; }
+    .press-list a, .album-source a { text-underline-offset: 3px; }
+    .press-list a { font-size: 13px; }
+    .album-tags p, .album-source { font-size: 12px; color: var(--muted); }
+    .podcast-title { margin-bottom: 4px; }
+    .podcast-curator { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+    .podcast-copy { max-width: 760px; font-size: 15px; line-height: 1.6; }
+    .podcast-copy p { margin: 0 0 26px; }
+    .podcast-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--gap); }
+    .video-frame { width: 100%; aspect-ratio: 16 / 9; background: #e4e3df; }
+    .video-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+    .podcast-episode { min-width: 0; }
+    .podcast-episode h2 { font-size: 14px; line-height: 1.35; font-weight: 600; margin: 10px 0 6px; }
+    .podcast-episode a { font-size: 12px; color: var(--muted); text-underline-offset: 3px; }
+    @media (max-width: 850px) {
+      .album-layout { grid-template-columns: minmax(0, 270px) minmax(0, 1fr); }
+      .podcast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .album-layout { grid-template-columns: minmax(0, 1fr); }
+      .album-cover-column { max-width: 350px; }
+      .podcast-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .navigation { gap: 12px 19px; }
+      .entry-date { font-size: 10px; }
+    }
+
+    /* ---------- V3: Bandcamp players, verbatim liner notes and artist pages ---------- */
+    .artist-heading { margin-bottom: 24px; }
+    .bandcamp-player { display: block; width: 100%; max-width: 100%; border: 0; }
+    .album-original { font-size: 14px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+    .press-quote { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
+    .press-list .press-source { font-weight: 400; color: var(--muted); font-size: 13px; }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <div class="header-inner">
-      <a class="brand" href="#catalog">Collectif Thöz Records</a>
+      <a class="brand" href="#catalog">Thöz Records</a>
       <nav class="navigation" aria-label="Main navigation">
         <a href="#catalog" data-page="catalog" aria-current="page">catalog</a>
         <a href="#artists" data-page="artists">artists</a>
         <a href="https://collectifthoz.bandcamp.com/">shop</a>
+        <a href="#podcast" data-page="podcast">podcast</a>
         <a href="#info" data-page="info">info</a>
       </nav>
     </div>
@@ -196,155 +280,177 @@
   <main class="wrap" id="main">
     <!-- CATALOG: newest first, in the same order as Bandcamp.
          To add a release, copy the first li.entry block and edit its
-         album URL, artwork URL, title and artist. -->
+         album page link, artwork URL, title, artist and date.
+         Then add its corresponding album section below. -->
     <section id="catalog" aria-labelledby="catalog-heading">
       <h1 class="section-heading" id="catalog-heading">Catalog</h1>
       <ul class="grid">
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/nine-and-half-short-songs-for-midi-keyboard?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-nine-and-half-short-songs-for-midi-keyboard">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a2453196807_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
               <span class="entry-title">Nine and half short songs for midi keyboard</span>
               <span class="entry-subtitle">Théo Zipper</span>
+              <time class="entry-date" datetime="2026-12-04">4 December 2026</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/decorum-ii?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-decorum-ii">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a0629542090_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
               <span class="entry-title">DECORUM II</span>
               <span class="entry-subtitle">Brice Clausse, Théo Zipper &amp; Fred Becker</span>
+              <time class="entry-date" datetime="2026-11-27">27 November 2026</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/structures?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-structures">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a4032404595_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
               <span class="entry-title">Structures</span>
               <span class="entry-subtitle">Erik Vermeulen &amp; Simon Groppe</span>
+              <time class="entry-date" datetime="2026-07-18">18 July 2026</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://manuelhermia.bandcamp.com/album/common-ispeity?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-common-ispeity">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a2382661416_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
-              <span class="entry-title">Common Ispeity</span>
+              <span class="entry-title">Common Ipseity</span>
               <span class="entry-subtitle">Manuel Hermia, Théo Zipper, Diogo Alexandre</span>
+              <time class="entry-date" datetime="2026-06-05">5 June 2026</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://aristidedagostino.bandcamp.com/album/dernier-tour-de-piste?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-dernier-tour-de-piste">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a1370244493_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Dernier tour de piste</span>
               <span class="entry-subtitle">Aristide d&#x27;Agostino</span>
+              <time class="entry-date" datetime="2026-05-08">8 May 2026</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://o-v-a.bandcamp.com/album/depuis-le-fil?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-depuis-le-fil">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a0090265021_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Depuis le fil</span>
               <span class="entry-subtitle">OVA</span>
+              <time class="entry-date" datetime="2026-04-17">17 April 2026</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/dancing-souls?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-dancing-souls">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a2445295003_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Dancing Souls</span>
               <span class="entry-subtitle">Manuel Hermia &amp; Théo Zipper</span>
+              <time class="entry-date" datetime="2025-12-19">19 December 2025</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/ritual-for-the-orphans-of-grace?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-ritual-for-the-orphans-of-grace">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a1771024347_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Ritual for the Orphans of Grace</span>
               <span class="entry-subtitle">Théo Zipper</span>
+              <time class="entry-date" datetime="2025-11-21">21 November 2025</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/decorum?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-decorum">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a0182640408_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">DECORUM</span>
               <span class="entry-subtitle">Brice Clausse &amp; Théo Zipper</span>
+              <time class="entry-date" datetime="2025-09-19">19 September 2025</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/les-moutons-noirs?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-les-moutons-noirs">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a1432869045_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Les Moutons Noirs</span>
               <span class="entry-subtitle">Pierre-Antoine Savoyat &amp; Simon Groppe</span>
+              <time class="entry-date" datetime="2025-06-13">13 June 2025</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/les-damn-s-les-parques?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-les-damn-s-les-parques">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a2271740552_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Les Damnés | Les Parques</span>
               <span class="entry-subtitle">Simon Groppe (feat. Manuel Hermia, Lynn Cassiers, Arnaud Edel, Théo Zipper, Diogo Alexandre)</span>
+              <time class="entry-date" datetime="2025-03-14">14 March 2025</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://damienbrassart.bandcamp.com/album/rivi-res?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-rivi-res">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a3305413558_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Rivières</span>
               <span class="entry-subtitle">Damien Brassart (feat. Jim Monneau, Diogo Alexandre)</span>
+              <time class="entry-date" datetime="2025-02-21">21 February 2025</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/liturgies?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-liturgies">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a1900379501_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Liturgies</span>
               <span class="entry-subtitle">Théo Zipper (feat. Aristide d&#x27;Agostino, Abel Jednak, Simon Groppe, Lucas Vanderputten)</span>
+              <time class="entry-date" datetime="2024-12-13">13 December 2024</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/roturi-re-acide?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-roturi-re-acide">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a3784247095_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Roturière Acide</span>
               <span class="entry-subtitle">Théo Zipper</span>
+              <time class="entry-date" datetime="2024-12-13">13 December 2024</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/live-at-r-sonuances?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-live-at-r-sonuances">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a1673534361_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Live at Résonuances</span>
               <span class="entry-subtitle">Fred Raby &amp; Théo Zipper</span>
+              <time class="entry-date" datetime="2024-09-20">20 September 2024</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/farmers?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-farmers">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a0796325465_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Farmers</span>
               <span class="entry-subtitle">Simon Groppe (feat. Manolo Cabras, Marek Patrman)</span>
+              <time class="entry-date" datetime="2024-06-14">14 June 2024</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/live-at-walter?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-live-at-walter">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a1367681664_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Live at Walter</span>
               <span class="entry-subtitle">Simon Groppe</span>
+              <time class="entry-date" datetime="2024-04-11">11 April 2024</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/live-at-the-music-village?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-live-at-the-music-village">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a0215750267_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Live at The Music Village</span>
               <span class="entry-subtitle">Théo Zipper &amp; Sauvage</span>
+              <time class="entry-date" datetime="2024-03-14">14 March 2024</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://simongroppe.bandcamp.com/album/momente?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-momente">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a1442411661_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Momente</span>
               <span class="entry-subtitle">Simon Groppe</span>
+              <time class="entry-date" datetime="2024-01-19">19 January 2024</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/live-at-jazz-station?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-live-at-jazz-station">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a0353546522_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Live at Jazz Station</span>
               <span class="entry-subtitle">Théo Zipper &amp; Sauvage</span>
+              <time class="entry-date" datetime="2023-11-17">17 November 2023</time>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/album/promenade-solitaire?label=1517437216&amp;tab=music">
+            <a class="entry-link" href="#album-promenade-solitaire">
               <div class="artwork"><img src="https://f4.bcbits.com/img/a1459525913_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Promenade Solitaire</span>
               <span class="entry-subtitle">Théo Zipper</span>
+              <time class="entry-date" datetime="2023-09-22">22 September 2023</time>
             </a>
           </li>
       </ul>
@@ -355,42 +461,42 @@
       <h1 class="section-heading" id="artists-heading">Artists</h1>
       <ul class="grid">
           <li class="entry">
-            <a class="entry-link" href="https://theozipper.bandcamp.com/?label=1517437216&amp;tab=artists">
+            <a class="entry-link" href="#artist-theo-zipper">
               <div class="artwork"><img src="https://f4.bcbits.com/img/0049310404_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Théo Zipper</span>
               <span class="entry-subtitle">Brussels, Belgium</span>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://simongroppe.bandcamp.com/?label=1517437216&amp;tab=artists">
+            <a class="entry-link" href="#artist-simon-groppe">
               <div class="artwork"><img src="https://f4.bcbits.com/img/0041719902_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Simon Groppe</span>
               <span class="entry-subtitle">Brussels, Belgium</span>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://manuelhermia.bandcamp.com/?label=1517437216&amp;tab=artists">
+            <a class="entry-link" href="#artist-manuel-hermia">
               <div class="artwork"><img src="https://f4.bcbits.com/img/0013167641_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Manuel Hermia</span>
               <span class="entry-subtitle">Brussels, Belgium</span>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://damienbrassart.bandcamp.com/?label=1517437216&amp;tab=artists">
+            <a class="entry-link" href="#artist-damien-brassart">
               <div class="artwork"><img src="https://f4.bcbits.com/img/0041898319_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Damien Brassart</span>
               <span class="entry-subtitle">Belgium</span>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://o-v-a.bandcamp.com/?label=1517437216&amp;tab=artists">
+            <a class="entry-link" href="#artist-ova">
               <div class="artwork"><img src="https://f4.bcbits.com/img/0044281738_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">OVA</span>
               <span class="entry-subtitle">France</span>
             </a>
           </li>
           <li class="entry">
-            <a class="entry-link" href="https://aristidedagostino.bandcamp.com/?label=1517437216&amp;tab=artists">
+            <a class="entry-link" href="#artist-aristide-dagostino">
               <div class="artwork"><img src="https://f4.bcbits.com/img/0035641737_36.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
               <span class="entry-title">Aristide d&#x27;Agostino</span>
               <span class="entry-subtitle">Le Mans, France</span>
@@ -399,11 +505,37 @@
       </ul>
     </section>
 
+    <!-- PODCAST: verified videos from the label's Thöz Listening Sessions playlist. -->
+    <section id="podcast" aria-labelledby="podcast-heading">
+      <h1 class="section-heading podcast-title" id="podcast-heading">Thöz Listening Sessions</h1>
+      <p class="podcast-curator">curated by Soulableta</p>
+      <div class="podcast-copy">
+        <p>Hosted by music nerd, DJ, record shop owner Soulableta (Kiosk Radio), Thöz Listening Sessions focused on recordings released through the ever-growing Thöz Records’ catalogue. Set in an intimate, high-quality listening environment, the session moves between listening and conversation, as the artist revisits the making of this work, its place within their broader artistic trajectory, and the influences that shaped its sound, before opening into a shared exchange with the audience. Recorded live at Jazz Station, Brussels.</p>
+      </div>
+      <div class="podcast-grid">
+        <article class="podcast-episode">
+          <div class="video-frame"><iframe loading="lazy" data-src="https://www.youtube-nocookie.com/embed/H-HZCLZ1pjk" src="https://www.youtube-nocookie.com/embed/H-HZCLZ1pjk" title="THÖZ LISTENING SESSION #1 : MANUEL HERMIA" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <h2>THÖZ LISTENING SESSION #1 : MANUEL HERMIA</h2>
+          <a href="https://www.youtube.com/watch?v=H-HZCLZ1pjk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        </article>
+        <article class="podcast-episode">
+          <div class="video-frame"><iframe loading="lazy" data-src="https://www.youtube-nocookie.com/embed/iZC4GADVCV4" src="https://www.youtube-nocookie.com/embed/iZC4GADVCV4" title="THÖZ LISTENING SESSION #2 : DAMIEN BRASSART" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <h2>THÖZ LISTENING SESSION #2 : DAMIEN BRASSART</h2>
+          <a href="https://www.youtube.com/watch?v=iZC4GADVCV4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        </article>
+        <article class="podcast-episode">
+          <div class="video-frame"><iframe loading="lazy" data-src="https://www.youtube-nocookie.com/embed/vNWdaq5thJg" src="https://www.youtube-nocookie.com/embed/vNWdaq5thJg" title="THÖZ LISTENING SESSION #3 : FRICTION (Simon Groppe &amp; Théo Zipper)" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <h2>THÖZ LISTENING SESSION #3 : FRICTION (Simon Groppe &amp; Théo Zipper)</h2>
+          <a href="https://www.youtube.com/watch?v=vNWdaq5thJg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        </article>
+      </div>
+    </section>
+
     <!-- INFO: label statement and verified public links. -->
     <section id="info" aria-labelledby="info-heading">
       <h1 class="section-heading" id="info-heading">Info</h1>
       <div class="info-copy">
-        <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe, Collectif Thöz Records is a Brussels-based non-profit association.</p>
+        <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe, Thöz Records is a Brussels-based non-profit association.</p>
         <p>Operating as a structure for mutual support, artistic exchange and resistance, the label advocates collective action and solidarity to bring avant-garde, experimental and off-center music to light and give it greater visibility.</p>
       </div>
       <div class="info-links">
@@ -413,34 +545,1213 @@
         <a href="https://collectifthoz.bandcamp.com/">Bandcamp</a>
       </div>
     </section>
+
+    <!-- ARTIST PAGES: releases credited to each artist as leader or co-leader. -->
+    <section class="artist-page" id="artist-theo-zipper" aria-labelledby="artist-theo-zipper-heading" data-title="Théo Zipper">
+      <a class="back-link" href="#artists">← Back to artists</a>
+      <h1 class="section-heading artist-heading" id="artist-theo-zipper-heading">Théo Zipper</h1>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="#album-nine-and-half-short-songs-for-midi-keyboard">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2453196807_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Nine and half short songs for midi keyboard</span>
+              <span class="entry-subtitle">Théo Zipper</span>
+              <time class="entry-date" datetime="2026-12-04">4 December 2026</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-decorum-ii">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0629542090_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">DECORUM II</span>
+              <span class="entry-subtitle">Brice Clausse, Théo Zipper &amp; Fred Becker</span>
+              <time class="entry-date" datetime="2026-11-27">27 November 2026</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-common-ispeity">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2382661416_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Common Ipseity</span>
+              <span class="entry-subtitle">Manuel Hermia, Théo Zipper, Diogo Alexandre</span>
+              <time class="entry-date" datetime="2026-06-05">5 June 2026</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-dancing-souls">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2445295003_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Dancing Souls</span>
+              <span class="entry-subtitle">Manuel Hermia &amp; Théo Zipper</span>
+              <time class="entry-date" datetime="2025-12-19">19 December 2025</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-ritual-for-the-orphans-of-grace">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1771024347_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Ritual for the Orphans of Grace</span>
+              <span class="entry-subtitle">Théo Zipper</span>
+              <time class="entry-date" datetime="2025-11-21">21 November 2025</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-decorum">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0182640408_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">DECORUM</span>
+              <span class="entry-subtitle">Brice Clausse &amp; Théo Zipper</span>
+              <time class="entry-date" datetime="2025-09-19">19 September 2025</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-liturgies">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1900379501_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Liturgies</span>
+              <span class="entry-subtitle">Théo Zipper (feat. Aristide d&#x27;Agostino, Abel Jednak, Simon Groppe, Lucas Vanderputten)</span>
+              <time class="entry-date" datetime="2024-12-13">13 December 2024</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-roturi-re-acide">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a3784247095_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Roturière Acide</span>
+              <span class="entry-subtitle">Théo Zipper</span>
+              <time class="entry-date" datetime="2024-12-13">13 December 2024</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-live-at-r-sonuances">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1673534361_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Live at Résonuances</span>
+              <span class="entry-subtitle">Fred Raby &amp; Théo Zipper</span>
+              <time class="entry-date" datetime="2024-09-20">20 September 2024</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-live-at-the-music-village">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0215750267_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Live at The Music Village</span>
+              <span class="entry-subtitle">Théo Zipper &amp; Sauvage</span>
+              <time class="entry-date" datetime="2024-03-14">14 March 2024</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-live-at-jazz-station">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0353546522_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Live at Jazz Station</span>
+              <span class="entry-subtitle">Théo Zipper &amp; Sauvage</span>
+              <time class="entry-date" datetime="2023-11-17">17 November 2023</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-promenade-solitaire">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1459525913_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Promenade Solitaire</span>
+              <span class="entry-subtitle">Théo Zipper</span>
+              <time class="entry-date" datetime="2023-09-22">22 September 2023</time>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="artist-page" id="artist-simon-groppe" aria-labelledby="artist-simon-groppe-heading" data-title="Simon Groppe">
+      <a class="back-link" href="#artists">← Back to artists</a>
+      <h1 class="section-heading artist-heading" id="artist-simon-groppe-heading">Simon Groppe</h1>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="#album-structures">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a4032404595_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Structures</span>
+              <span class="entry-subtitle">Erik Vermeulen &amp; Simon Groppe</span>
+              <time class="entry-date" datetime="2026-07-18">18 July 2026</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-les-moutons-noirs">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1432869045_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Les Moutons Noirs</span>
+              <span class="entry-subtitle">Pierre-Antoine Savoyat &amp; Simon Groppe</span>
+              <time class="entry-date" datetime="2025-06-13">13 June 2025</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-les-damn-s-les-parques">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2271740552_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Les Damnés | Les Parques</span>
+              <span class="entry-subtitle">Simon Groppe (feat. Manuel Hermia, Lynn Cassiers, Arnaud Edel, Théo Zipper, Diogo Alexandre)</span>
+              <time class="entry-date" datetime="2025-03-14">14 March 2025</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-farmers">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0796325465_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Farmers</span>
+              <span class="entry-subtitle">Simon Groppe (feat. Manolo Cabras, Marek Patrman)</span>
+              <time class="entry-date" datetime="2024-06-14">14 June 2024</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-live-at-walter">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1367681664_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Live at Walter</span>
+              <span class="entry-subtitle">Simon Groppe</span>
+              <time class="entry-date" datetime="2024-04-11">11 April 2024</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-momente">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1442411661_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Momente</span>
+              <span class="entry-subtitle">Simon Groppe</span>
+              <time class="entry-date" datetime="2024-01-19">19 January 2024</time>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="artist-page" id="artist-manuel-hermia" aria-labelledby="artist-manuel-hermia-heading" data-title="Manuel Hermia">
+      <a class="back-link" href="#artists">← Back to artists</a>
+      <h1 class="section-heading artist-heading" id="artist-manuel-hermia-heading">Manuel Hermia</h1>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="#album-common-ispeity">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2382661416_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Common Ipseity</span>
+              <span class="entry-subtitle">Manuel Hermia, Théo Zipper, Diogo Alexandre</span>
+              <time class="entry-date" datetime="2026-06-05">5 June 2026</time>
+            </a>
+          </li>
+          <li class="entry">
+            <a class="entry-link" href="#album-dancing-souls">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2445295003_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Dancing Souls</span>
+              <span class="entry-subtitle">Manuel Hermia &amp; Théo Zipper</span>
+              <time class="entry-date" datetime="2025-12-19">19 December 2025</time>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="artist-page" id="artist-damien-brassart" aria-labelledby="artist-damien-brassart-heading" data-title="Damien Brassart">
+      <a class="back-link" href="#artists">← Back to artists</a>
+      <h1 class="section-heading artist-heading" id="artist-damien-brassart-heading">Damien Brassart</h1>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="#album-rivi-res">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a3305413558_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Rivières</span>
+              <span class="entry-subtitle">Damien Brassart (feat. Jim Monneau, Diogo Alexandre)</span>
+              <time class="entry-date" datetime="2025-02-21">21 February 2025</time>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="artist-page" id="artist-ova" aria-labelledby="artist-ova-heading" data-title="OVA">
+      <a class="back-link" href="#artists">← Back to artists</a>
+      <h1 class="section-heading artist-heading" id="artist-ova-heading">OVA</h1>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="#album-depuis-le-fil">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a0090265021_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Depuis le fil</span>
+              <span class="entry-subtitle">OVA</span>
+              <time class="entry-date" datetime="2026-04-17">17 April 2026</time>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="artist-page" id="artist-aristide-dagostino" aria-labelledby="artist-aristide-dagostino-heading" data-title="Aristide d&#x27;Agostino">
+      <a class="back-link" href="#artists">← Back to artists</a>
+      <h1 class="section-heading artist-heading" id="artist-aristide-dagostino-heading">Aristide d&#x27;Agostino</h1>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="#album-dernier-tour-de-piste">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a1370244493_2.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"></div>
+              <span class="entry-title">Dernier tour de piste</span>
+              <span class="entry-subtitle">Aristide d&#x27;Agostino</span>
+              <time class="entry-date" datetime="2026-05-08">8 May 2026</time>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <!-- ALBUM PAGES: one dedicated hash address per release. -->
+    <!-- Release: CTZ021 -->
+    <section class="album-page" id="album-nine-and-half-short-songs-for-midi-keyboard" aria-labelledby="album-nine-and-half-short-songs-for-midi-keyboard-heading" data-title="Nine and half short songs for midi keyboard">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a2453196807_2.jpg" alt="Cover artwork for Nine and half short songs for midi keyboard" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/nine-and-half-short-songs-for-midi-keyboard?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/44.1kHz · from €5<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-nine-and-half-short-songs-for-midi-keyboard-heading" class="album-title">Nine and half short songs for midi keyboard</h1>
+          <p class="album-artist">Théo Zipper</p>
+          <p class="album-meta"><time datetime="2026-12-04">4 December 2026</time> · CTZ021</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=868514705/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Nine and half short songs for midi keyboard" height="143" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/nine-and-half-short-songs-for-midi-keyboard?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">&quot;Here is a short programme of openly naïve songs: little pieces composed here and there over the years, then left aside never quite finding home. Using a MIDI keyboard is a way of reconnecting with my childhood loneliness, when I used to compose on a cracked version of Guitar Pro 3 in my bedroom. The coldness of the sound and the machine’s lack of intention have, paradoxically, always been fuel to my imagination, while also a deep source of frustration.
+Driven as much by nostalgia as by aesthetic interest, this is also a tribute to amateur practice, by which I mean: making art for your own pleasure and intimacy, without having to make a living out of it, something I have the greatest respect and admiration for.&quot; - TZ
+Composed, programmed and mixed by Théo Zipper
+CTZ021</div>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/nine-and-half-short-songs-for-midi-keyboard?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ020 -->
+    <section class="album-page" id="album-decorum-ii" aria-labelledby="album-decorum-ii-heading" data-title="DECORUM II">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a0629542090_2.jpg" alt="Cover artwork for DECORUM II" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/decorum-ii?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/44.1kHz · from €5<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-decorum-ii-heading" class="album-title">DECORUM II</h1>
+          <p class="album-artist">Brice Clausse, Théo Zipper &amp; Fred Becker</p>
+          <p class="album-meta"><time datetime="2026-11-27">27 November 2026</time> · CTZ020</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=533557475/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — DECORUM II" height="308" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/decorum-ii?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>Credits</h2>
+            <div class="album-original">Brice Clausse - saxophone, effects, octatrack
+Théo Zipper - electric guitar, objects, electronics
+Fred Becker - synths
+Mixing &amp; Mastering by Théo Zipper
+CTZ020</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · avant-garde · dark ambient · industrial · noise · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/decorum-ii?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ019 -->
+    <section class="album-page" id="album-structures" aria-labelledby="album-structures-heading" data-title="Structures">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a4032404595_2.jpg" alt="Cover artwork for Structures" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://simongroppe.bandcamp.com/album/structures?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-structures-heading" class="album-title">Structures</h1>
+          <p class="album-artist">Erik Vermeulen &amp; Simon Groppe</p>
+          <p class="album-meta"><time datetime="2026-07-18">18 July 2026</time> · CTZ019</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=4188578698/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Structures" height="704" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://simongroppe.bandcamp.com/album/structures?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">Structures brings together two pianists from different generations and musical backgrounds: Erik Vermeulen, one of the established figures of Belgian jazz and improvisation, and Simon Groppe, one of the most in-demand pianists on the Brussels scene, active across jazz, improvised and global music.
+Vermeulen has worked with some of the major names in international jazz, including Joe Lovano, Clark Terry and Art Farmer, while developing a longstanding practice as a composer, improviser and educator. Groppe has built a reputation as a versatile and highly sought-after musician, with a wide-ranging practice that moves between jazz, improvised music and global music. He is also co-founder of Collectif Thöz and has collaborated with artists including Fabrizio Cassol.
+Structures grew out of their first sessions together. There was no repertoire and no predetermined structure. The eighteen pieces on the album were created entirely in real time, through listening, response and continuous adjustment.
+The music develops through the interaction of the two pianists: rhythm, density, silence, register, timbre and harmonic tension become compositional elements in the moment.
+What makes Structures compelling is the encounter between two distinct musical personalities. Vermeulen brings decades of experience in jazz, contemporary music and spontaneous creation; Groppe brings the perspective of a younger generation of Brussels musicians working across multiple musical traditions.
+The album does not attempt to merge these approaches into a single style. Instead, it captures what happens when two highly individual musicians listen closely and respond without a predetermined outcome.
+Erik Vermeulen, Simon Groppe - piano
+Benoit Courribet - recording, mixing &amp; mastering
+Photography : Simon Groppe
+(c) SABAM 2026
+Executive producer : Théo Zipper / Simon Groppe
+CTZ019</div>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://simongroppe.bandcamp.com/album/structures?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ018 -->
+    <section class="album-page" id="album-common-ispeity" aria-labelledby="album-common-ispeity-heading" data-title="Common Ipseity">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a2382661416_2.jpg" alt="Cover artwork for Common Ipseity" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://manuelhermia.bandcamp.com/album/common-ispeity?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €5<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-common-ispeity-heading" class="album-title">Common Ipseity</h1>
+          <p class="album-artist">Manuel Hermia, Théo Zipper, Diogo Alexandre</p>
+          <p class="album-meta"><time datetime="2026-06-05">5 June 2026</time> · CTZ018</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=1716526672/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Common Ipseity" height="209" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://manuelhermia.bandcamp.com/album/common-ispeity?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">A first-time collision between Manuel Hermia, a leading voice in Belgian jazz, French bassist Théo Zipper and Portuguese drummer Diogo Alexandre, two strong voices of the emerging scene. Together, they explore a free-form approach grounded in deep listening, giving rise to spontaneous compositions where sound unfolds in the moment. The trio’s sonic language blends raw rock energy, noise textures, free jazz freedom, and a deeply poetic sensibility, shaping a distinctive and deeply personal musical language.
+This recording documents the very first encounter of the trio, captured live in the atypical setting of an African restaurant in Brussels, twisted into an underground club on its closing day.
+Manuel Hermia - saxophones, flutes
+Théo Zipper - electric bass
+Diogo Alexandre - drums
+
+Augustin Pitrebois - recording
+Benoît Courribet - mixing, mastering
+Corbi - design
+Luis Pôlet - painting
+
+Recorded live at l&#x27;Horloge du Sud, Brussels
+
+This album is a co-release between historical label Igloo Records and young-blood vanguard Collectif Thöz.
+
+(c) SABAM 2025
+Executive producer : Manuel Hermia / Théo Zipper
+
+CTZ018</div>
+          </div>
+          <div class="album-block">
+            <h2>Press</h2>
+            <ul class="press-list">
+              <li>
+                <blockquote class="press-quote" lang="pl">“To płyta, która nie prosi o uwagę. Ona ją wymusza.”</blockquote>
+                <a class="press-source" href="https://www.jazzda.net/post/manuel-hermia-th%C3%A9o-zipper-diogo-alexandre-common-ipseity-2026" target="_blank" rel="noopener noreferrer">Jazzda · Robert Kozubal · June 18, 2026 ↗</a>
+              </li>
+              <li>
+                <blockquote class="press-quote" lang="de">“Und gegen Ende hat man den Eindruck, Sphärisches trifft auf Noise Music.”</blockquote>
+                <a class="press-source" href="https://www.jazzhalo.be/reviews/cdlpk7-reviews/m/manuel-hermia-diogo-alexandre-th%C3%A9o-zipper-common-ipseity/" target="_blank" rel="noopener noreferrer">Jazz’halo · Ferdinand Dupuis-Panther · 2026 ↗</a>
+              </li>
+            </ul>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>avant-garde jazz · jazz · rock · avant-garde · classical · crossover · experimental · free jazz · freejazz · noise · world music · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://manuelhermia.bandcamp.com/album/common-ispeity?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ017 -->
+    <section class="album-page" id="album-dernier-tour-de-piste" aria-labelledby="album-dernier-tour-de-piste-heading" data-title="Dernier tour de piste">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a1370244493_2.jpg" alt="Cover artwork for Dernier tour de piste" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://aristidedagostino.bandcamp.com/album/dernier-tour-de-piste?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-dernier-tour-de-piste-heading" class="album-title">Dernier tour de piste</h1>
+          <p class="album-artist">Aristide d&#x27;Agostino</p>
+          <p class="album-meta"><time datetime="2026-05-08">8 May 2026</time> · CTZ017</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=2859011848/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Dernier tour de piste" height="407" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://aristidedagostino.bandcamp.com/album/dernier-tour-de-piste?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">Jazz cat by night, poet by morning, adventurer by afternoon—this is just one of many ways to introduce French trumpeter, songwriter, and singer Aristide d’Agostino. After numerous musical journeys alongside composer Chassol (“Chou”), the avant-garde quintet Go to the Dogs (Jazz Migration 2020), and the trio Dippin&#x27; Organ, Aristide now unveils his most personal project to date: a debut solo album, ironically titled “Dernier tour de piste” (“Final Round”).
+Blending Dadaist songs, free improvisation, acid soundscapes, and a childlike sense of joy, these nine tracks weave together the fates of a deserter soldier, a trumpeter on the edge of a nervous breakdown and a delightfully insatiable lover.
+Aristide d&#x27;Agostino - trumpet, flugelhorn, voice, keys, lyrics &amp; composition
+Benoit Courribet - recording, mixing, mastering
+Clément Szczuczynski, Aristide d&#x27;Agostino - cover artwork, photography &amp; printing, based on an Marine Ferrero&#x27;s original idea
+Théo Zipper - executive producer, sound design
+Recorded at La Fonderie, Le Mans (France) in January 2025
+“I would like to warmly thank my parents, my daughter, my wife, my uncle Benoît, my grandmother, my friends, Emmanuel André and Théo Zipper. This record is lovingly dedicated to my grandfather.” - Aristide
+CTZ017</div>
+          </div>
+          <div class="album-block">
+            <h2>Press</h2>
+            <ul class="press-list">
+              <li>
+                <blockquote class="press-quote" lang="fr">“Avec une liberté certaine et un sens de l’humour qui rend l’écoute enjouée, il construit une succession de pastilles sonores […]”</blockquote>
+                <a class="press-source" href="https://www.citizenjazz.com/Aristide-d-Agostino.html" target="_blank" rel="noopener noreferrer">Citizen Jazz · Nicolas Dourlhès · July 12, 2026 ↗</a>
+              </li>
+            </ul>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · jazz · pop · spoken word · avant-pop · bedroom pop · big band · free jazz · french pop · organ trio · Le Mans</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://aristidedagostino.bandcamp.com/album/dernier-tour-de-piste?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ016 -->
+    <section class="album-page" id="album-depuis-le-fil" aria-labelledby="album-depuis-le-fil-heading" data-title="Depuis le fil">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a0090265021_2.jpg" alt="Cover artwork for Depuis le fil" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://o-v-a.bandcamp.com/album/depuis-le-fil?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-depuis-le-fil-heading" class="album-title">Depuis le fil</h1>
+          <p class="album-artist">OVA</p>
+          <p class="album-meta"><time datetime="2026-04-17">17 April 2026</time> · CTZ016</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=1961827374/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Depuis le fil" height="374" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://o-v-a.bandcamp.com/album/depuis-le-fil?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">OVA delivers visceral music that calls for full, embodied listening, where vibrations, melodies, and pulses intertwine. The rhythm breathes, stretches time, and blurs the beat until silence itself feels suspended. Bass and guitar converse sustaining a controlled tension. First formed in 2013, the project re-emerges a decade later, true to its original impulse. Enguerran Wimez and Benoît Courribet now unveil these pieces in their completed form, preserving their raw spontaneity.
+Between slow expanses, dissonance, and noise-rooted echoes, the album shapes a singular voice. A deeply inhabited work.
+Enguerran Wimez - guitare
+Benoît Courribet - basse
+Adeline Charneau - Artwork cover
+Recorded in La Ferrière, France in March 2024
+Music composed and arranged by Enguerran Wimez, Matthis Lacroix &amp; Benoît Courribet
+CTZ016
+(c) SACEM 2026</div>
+          </div>
+          <div class="album-block">
+            <h2>Press</h2>
+            <ul class="press-list">
+              <li>
+                <blockquote class="press-quote" lang="fr">“Des accords de basse qui raviront les amateurs d’un instrument bien trop souvent laissé en arrière-plan.”</blockquote>
+                <a class="press-source" href="https://jazzmania.be/ova-depuis-le-fil/" target="_blank" rel="noopener noreferrer">JazzMania · Philippe Thirionet · November 26, 2026 ↗</a>
+              </li>
+            </ul>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://o-v-a.bandcamp.com/album/depuis-le-fil?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ015 -->
+    <section class="album-page" id="album-dancing-souls" aria-labelledby="album-dancing-souls-heading" data-title="Dancing Souls">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a2445295003_2.jpg" alt="Cover artwork for Dancing Souls" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/dancing-souls?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €10<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-dancing-souls-heading" class="album-title">Dancing Souls</h1>
+          <p class="album-artist">Manuel Hermia &amp; Théo Zipper</p>
+          <p class="album-meta"><time datetime="2025-12-19">19 December 2025</time> · CTZ015</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=1925893655/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Dancing Souls" height="275" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/dancing-souls?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">Historical label Igloo Records and young-blood vanguard Collectif Thöz joins forces to release this singular musical document.
+A meeting between two strong voices from the European scene: Belgian saxophonist Manuel Hermia, a key figure in jazz and improvised music, and French bassist-guitarist Théo Zipper, co-founder of the Collectif Thöz.
+This live recording at the Jazz Station captures a fully improvised exchange, a dive into raw free jazz, where the music fractures and reforms through tension and shared listening.
+Manuel Hermia - saxophones, flutes
+Théo Zipper - electric bass, objects, electronics
+Benoit Courribet - recording, mixing and mastering
+Recorded live at Jazz Station (29th May 2025)
+Jeff Zipper - painting
+Corbi - graphism
+(c) SABAM 2025 Manuel Hermia / Théo Zipper
+Executive producer : Manuel Hermia / Théo Zipper
+CTZ015</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · avant-garde · avantgarde · free improvisation · free jazz · live recording · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/dancing-souls?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ014 -->
+    <section class="album-page" id="album-ritual-for-the-orphans-of-grace" aria-labelledby="album-ritual-for-the-orphans-of-grace-heading" data-title="Ritual for the Orphans of Grace">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a1771024347_2.jpg" alt="Cover artwork for Ritual for the Orphans of Grace" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/ritual-for-the-orphans-of-grace?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €5<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-ritual-for-the-orphans-of-grace-heading" class="album-title">Ritual for the Orphans of Grace</h1>
+          <p class="album-artist">Théo Zipper</p>
+          <p class="album-meta"><time datetime="2025-11-21">21 November 2025</time> · CTZ014</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=4208614111/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Ritual for the Orphans of Grace" height="143" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/ritual-for-the-orphans-of-grace?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">Continuing his exploration of elliptical and dreamlike musical forms initiated with &quot;Roturière Acide&quot; (2024), composer and improviser Théo Zipper presents a new suite that further deepens his adventurous sonic language through the musical allegory of magic rituals.
+Procession to the Temple
+Prayer
+Invocation of the Black Flame
+Ecstatic Possession
+Sacrifice
+Profanation
+Communion
+« As a committed atheist and rational thinker, I remain (perhaps paradoxically) drawn to the world of mystical rituals. From North African Gnawa ceremonies to Pakistani Qawwali, Haitian Vodou, these spiritual practices have long fed my imagination, both as an artist and as a human being. In recent years, I turned my attention to the fragmented remains of Europe’s own mystical and esoterical heritage: witchcraft, druidic rites, demonology, occultism, and eventually even Satanism.
+Throughout the ages, the humankind looked up for transcendence. Many of these beliefs and traditions started as cults, but often became acts of rebellion, responses to the grip of the religious and state authority. The heart of this work is inspired by the symbolic charge behind these figures, their countercultural energy. They speak of free will as light against the shadows of society’s dogmas, and a refusal to submit to fear and control. » - TZ
+Théo Zipper - electronics, guitar, bass, keys, mix &amp; mastering
+All improvised guitar parts were recorded live in concert at Haekem Theater in Brussels on 25th January 2025. Additional materials were added at the artist&#x27;s studio. This album also contains samples from collaborators Aristide d&#x27;Agostino (trumpet) and Lucas Vanderputten (drums).
+CTZ014
+(c) SABAM Théo Zipper
+Executive producer : Théo Zipper</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>contemporary &amp; electronic · experimental · ambient · avant-garde · dark ambient · drone · improvised music · noise · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/ritual-for-the-orphans-of-grace?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ013 -->
+    <section class="album-page" id="album-decorum" aria-labelledby="album-decorum-heading" data-title="DECORUM">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a0182640408_2.jpg" alt="Cover artwork for DECORUM" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/decorum?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/44.1kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-decorum-heading" class="album-title">DECORUM</h1>
+          <p class="album-artist">Brice Clausse &amp; Théo Zipper</p>
+          <p class="album-meta"><time datetime="2025-09-19">19 September 2025</time> · CTZ013</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=229332169/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — DECORUM" height="176" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/decorum?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">For years, Brice Clausse and Théo Zipper have ventured into the world of electronics, learning by doing and accidentally destroying gear in the process. They played in countless bands and performed in some of the grittiest corners of the Brussels underground scene: squats, illegal bars, and free parties that didn’t start until 2 a.m. Today, they are reunited around their first ambient project: DECORUM.
+Clausse’s mastery of electronic devices on the saxophone and Zipper’s visionary approach to sound manipulation result in a unique blend of organic and electronic textures. This release is more than just a product of years of working together, it’s a sonic milestone that encapsulates the rare creative synergy between Clausse and Zipper, a partnership that has only grown stronger over time and continues to push musical boundaries.
+Brice Clausse - Saxophone, octatrack, electronics
+Théo Zipper - Synths, electronics, mix, mastering
+(c) SABAM 2025 Brice Clausse / Théo Zipper
+Executive producer : Théo Zipper
+CTZ013</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · ambient · ambient electronic · avant-garde · drone · improvised music · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/decorum?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ012 -->
+    <section class="album-page" id="album-les-moutons-noirs" aria-labelledby="album-les-moutons-noirs-heading" data-title="Les Moutons Noirs">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a1432869045_2.jpg" alt="Cover artwork for Les Moutons Noirs" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://simongroppe.bandcamp.com/album/les-moutons-noirs?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-les-moutons-noirs-heading" class="album-title">Les Moutons Noirs</h1>
+          <p class="album-artist">Pierre-Antoine Savoyat &amp; Simon Groppe</p>
+          <p class="album-meta"><time datetime="2025-06-13">13 June 2025</time> · CTZ012</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=2639227672/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Les Moutons Noirs" height="605" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://simongroppe.bandcamp.com/album/les-moutons-noirs?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">Longtime collaborators Pierre-Antoine Savoyat and Simon Groppe have explored many musical worlds together, from intimate duos to large orchestral ensembles. Their latest project marks a return to the roots: a face-to-face duo, without a safety net, in a spirit of improvisation and complete freedom.
+In this stripped-down album, the two musicians weave a dialogue rich with diverse influences, ranging from contemporary music to jazz tradition. Olivier Messiaen, Max Roach, Axel Dörner, John Cage, Erik Satie, Duke Ellington, and Pierre Boulez all haunt the sonic space of this encounter, where rigor and spontaneity combine with rare intensity.
+
+Pierre-Antoine Savoyat - Trumpet, percussions, voice &amp; objects
+Simon Groppe - Piano, percussions, voice &amp; objects
+Augustin Pitrebois - Recording at Brasserie Illegal
+Benoit Courribet - Mastering
+Théo Zipper - Mixing
+
+(c) SABAM 2025 Simon Groppe / Pierre-Antoine Savoyat
+Executive producer : Théo Zipper / Simon Groppe
+
+CTZ012</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · improvised music · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://simongroppe.bandcamp.com/album/les-moutons-noirs?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ011 -->
+    <section class="album-page" id="album-les-damn-s-les-parques" aria-labelledby="album-les-damn-s-les-parques-heading" data-title="Les Damnés | Les Parques">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a2271740552_2.jpg" alt="Cover artwork for Les Damnés | Les Parques" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://simongroppe.bandcamp.com/album/les-damn-s-les-parques?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-les-damn-s-les-parques-heading" class="album-title">Les Damnés | Les Parques</h1>
+          <p class="album-artist">Simon Groppe (feat. Manuel Hermia, Lynn Cassiers, Arnaud Edel, Théo Zipper, Diogo Alexandre)</p>
+          <p class="album-meta"><time datetime="2025-03-14">14 March 2025</time> · CTZ011</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=2056510688/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Les Damnés | Les Parques" height="176" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://simongroppe.bandcamp.com/album/les-damn-s-les-parques?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">French pianist and visionary Simon Groppe present his new double project featuring his most trusted musicians circle. Two deep and powerful suites at the polar opposite. As well as the music, the album download includes a 6-page booklet containing the composer&#x27;s analysis of the work, original illustrations for each music piece and behind-the-scenes photos of the recording.
+Simon Groppe - Direction, piano &amp; keys
+Manuel Hermia - Saxophones, clarinet, flute, bansuri
+Arnaud Edel - Guitar
+Diogo Alexandre - Drums
+Théo Zipper - Bass &amp; electronics
+Lynn Cassiers - Vocals
+
+Pascal Snoeck - Recording Les Damnés (Studio Pyramide)
+Augustin Pitrebois - Recording Les Parques (Brasserie Illegal)
+Benoit Courribet - Mastering
+
+(c) SABAM 2025 Simon Groppe
+Executive producer : Théo Zipper / Simon Groppe
+
+CTZ011</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · chamber music · free improvisation · hardcore · noise · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://simongroppe.bandcamp.com/album/les-damn-s-les-parques?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ010 -->
+    <section class="album-page" id="album-rivi-res" aria-labelledby="album-rivi-res-heading" data-title="Rivières">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a3305413558_2.jpg" alt="Cover artwork for Rivières" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://damienbrassart.bandcamp.com/album/rivi-res?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/96kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+        <p>Limited-edition CD in a protective matte card sleeve. CD + digital album, from €15.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-rivi-res-heading" class="album-title">Rivières</h1>
+          <p class="album-artist">Damien Brassart (feat. Jim Monneau, Diogo Alexandre)</p>
+          <p class="album-meta"><time datetime="2025-02-21">21 February 2025</time> · CTZ010</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=3345153312/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Rivières" height="341" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://damienbrassart.bandcamp.com/album/rivi-res?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">&quot;Rivières&quot; is a sonic immersion into the inner flows that traverse us, an ode to our often forgotten inner rivers. Playing with the fragility of the moment to let what is present flow and to revel in this freedom. To hold nothing back, let the rivers flow.&quot; - Damien Brassart
+With profound lyricism, &quot;Rivières&quot; explores the dynamics of movement and the ephemeral, blending delicate textures with intense bursts. In the tradition of great piano-less trios, Damien, Jim, and Diogo advocate for a raw and stripped-down sound that gets straight to the point. On one side, we find the energy of Coltrane and the boldness of Ornette, and on the other, the contemporary European spectral expressions, all infused with a breath of Orientalism and mysticism.
+These three musicians lead us into a world where each note is a breath, a shiver, a call to journey.
+Damien Brassart - Soprano saxophone
+Jim Monneau - Double bass
+Diogo Alexandre - Drums
+Recording: Pascal Snoeck (Studio Pyramide)
+Mixing &amp; Mastering: Benoît Courribet
+Compositions: Damien Brassart
+Painting: Guillaume Lebelle
+Photography: Chris Bulté
+(c) SABAM 2025 Damien Brassart
+(c) ADAGP 2025 Guillaume Lebelle
+Executive Producer: Théo Zipper
+CTZ010</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · jazz · avant-garde · improvised music · jazz and improvised music · worldmusic · Belgium</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://damienbrassart.bandcamp.com/album/rivi-res?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ008 -->
+    <section class="album-page" id="album-liturgies" aria-labelledby="album-liturgies-heading" data-title="Liturgies">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a1900379501_2.jpg" alt="Cover artwork for Liturgies" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/liturgies?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-liturgies-heading" class="album-title">Liturgies</h1>
+          <p class="album-artist">Théo Zipper (feat. Aristide d&#x27;Agostino, Abel Jednak, Simon Groppe, Lucas Vanderputten)</p>
+          <p class="album-meta"><time datetime="2024-12-13">13 December 2024</time> · CTZ008</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=3646201016/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Liturgies" height="275" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/liturgies?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">A visceral outcry against the limitations of society, a raw and uncompromised sound to celebrate alterity.
+Théo Zipper - Bass, guitar, moog &amp; noise
+Aristide d&#x27;Agostino - Trumpet
+Abel Jednak - Alto saxophone
+Simon Groppe - Rhodes
+Lucas Vanderputten - Drums
+Rudy Coclet - Recording
+Benoit Courribet - Mixing &amp; mastering
+Recorded at Studio Pyramide, Brussels
+December 2023
+(c) SABAM 2024
+Executive producer : Théo Zipper
+CTZ008</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>avant rock · experimental · rock · avant-garde · experimental rock · improvised music · noise rock · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/liturgies?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ009 -->
+    <section class="album-page" id="album-roturi-re-acide" aria-labelledby="album-roturi-re-acide-heading" data-title="Roturière Acide">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a3784247095_2.jpg" alt="Cover artwork for Roturière Acide" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/roturi-re-acide?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/44.1kHz · from €5<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-roturi-re-acide-heading" class="album-title">Roturière Acide</h1>
+          <p class="album-artist">Théo Zipper</p>
+          <p class="album-meta"><time datetime="2024-12-13">13 December 2024</time> · CTZ009</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=2148811622/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Roturière Acide" height="143" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/roturi-re-acide?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">&quot;For years, I have been collecting, documenting, and cataloging different sound materials. Studio outtakes, stolen conversations, noises from various environments, whether urban or rural. In parallel, I maintain several notebooks that gather phrases from my friends—ordinary phrases that sometimes reveal obscure confessions, filled with as much sadness as humor. The combination of these two elements, sound and literature, inspired the creation of the miniatures assembled in this piece.
+I humbly seek to continue the idea that music is not exclusively viable within the framework of pre-established melodic and rhythmic systems. Creating a piece solely based on raw sounds, discarded materials, things meant for oblivion, was a beautiful and enriching experience. This creation is dedicated to Beatriz Ferreyra.&quot; – TZ
+Théo Zipper - sound material, recording, processing, electric guitar, moog, voice, mixing, artistic direction
+(c) SABAM 2024
+Executive producer : Théo Zipper
+CTZ009</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · avant-garde · collage · concrete · miniatures · musique concrete · noise · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/roturi-re-acide?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ007 -->
+    <section class="album-page" id="album-live-at-r-sonuances" aria-labelledby="album-live-at-r-sonuances-heading" data-title="Live at Résonuances">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a1673534361_2.jpg" alt="Cover artwork for Live at Résonuances" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/live-at-r-sonuances?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 16-bit/44.1kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+        <p>Limited-edition CD in a protective matte card sleeve. CD + digital album, from €15.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-live-at-r-sonuances-heading" class="album-title">Live at Résonuances</h1>
+          <p class="album-artist">Fred Raby &amp; Théo Zipper</p>
+          <p class="album-meta"><time datetime="2024-09-20">20 September 2024</time> · CTZ007</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=608496030/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Live at Résonuances" height="308" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/live-at-r-sonuances?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">Following the invitation of the RésoNuances festival, Raby and Zipper meet just a few hours before taking the stage. They perform without rehearsal or any previously established musical material. The result is a powerful recording that highlights two improvisers who, on that evening, delivered a music with a dystopian, electric, and uncompromising atmosphere to the ears of the audience.
+Fred Raby – Drums, modular setup, objects, mixing, mastering
+Théo Zipper – Electric guitar, electronics
+Recorded live on July 12, 2024, at the RésoNuances festival.
+Thanks to Stann Duguet and the entire festival team.
+(c) SABAM 2024
+Executive producer : Théo Zipper
+CTZ007</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · avant-garde · electronic · free improvisation · improvised music · live recording · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/live-at-r-sonuances?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ006 -->
+    <section class="album-page" id="album-farmers" aria-labelledby="album-farmers-heading" data-title="Farmers">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a0796325465_2.jpg" alt="Cover artwork for Farmers" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://simongroppe.bandcamp.com/album/farmers?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/96kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-farmers-heading" class="album-title">Farmers</h1>
+          <p class="album-artist">Simon Groppe (feat. Manolo Cabras, Marek Patrman)</p>
+          <p class="album-meta"><time datetime="2024-06-14">14 June 2024</time> · CTZ006</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=3636626417/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Farmers" height="341" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://simongroppe.bandcamp.com/album/farmers?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>Credits</h2>
+            <div class="album-original">Simon Groppe - Piano
+Manolo Cabras - Bass
+Marek Patrman - Drums
+Cyrille Obermüller - Recording
+Manolo Cabras - Mixing
+Recorded à la Conserve, Leuven
+(c) SABAM 2024
+Executive producer : Théo Zipper / Simon Groppe
+CTZ006</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · avant-garde · free jazz · improvised music · modern jazz · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://simongroppe.bandcamp.com/album/farmers?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ005 -->
+    <section class="album-page" id="album-live-at-walter" aria-labelledby="album-live-at-walter-heading" data-title="Live at Walter">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a1367681664_2.jpg" alt="Cover artwork for Live at Walter" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://simongroppe.bandcamp.com/album/live-at-walter?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/44.1kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-live-at-walter-heading" class="album-title">Live at Walter</h1>
+          <p class="album-artist">Simon Groppe</p>
+          <p class="album-meta"><time datetime="2024-04-11">11 April 2024</time> · CTZ005</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=41644948/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Live at Walter" height="176" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://simongroppe.bandcamp.com/album/live-at-walter?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">Simon Groppe follows up on his debut solo album &quot;Momente&quot;. Recorded a few months ago at Werkplaats Walter, &quot;Live at Walter&quot; features two expansive improvised pieces. Diving I &amp; II document the initiatory plunge of one of the most adventurous pianists of his generation.
+Simon Groppe – Piano
+Guillaume Desmet – Mixing
+Johannes Bellinck – Recording
+Werkplaats Walter, Brussels. November 2023.
+(c) SABAM 2024
+Executive producer : Théo Zipper / Simon Groppe
+CTZ005</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · avant-garde · contemporary jazz · improvised music · jazz · live recording · modern jazz · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://simongroppe.bandcamp.com/album/live-at-walter?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ004 -->
+    <section class="album-page" id="album-live-at-the-music-village" aria-labelledby="album-live-at-the-music-village-heading" data-title="Live at The Music Village">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a0215750267_2.jpg" alt="Cover artwork for Live at The Music Village" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/live-at-the-music-village?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-live-at-the-music-village-heading" class="album-title">Live at The Music Village</h1>
+          <p class="album-artist">Théo Zipper &amp; Sauvage</p>
+          <p class="album-meta"><time datetime="2024-03-14">14 March 2024</time> · CTZ004</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=821942769/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Live at The Music Village" height="143" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/live-at-the-music-village?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">Recorded in one take at a Brussels jazz club, this recording showcases Théo Zipper and his long-time group, Sauvage. Initially a quintet, the ensemble exceptionally transforms into a fleeting quartet for an intense, without a net concert.
+Abel Jednak - Alto saxophone
+Simon Groppe - Piano
+Lucas Vanderputten - Drums
+Théo Zipper - Bass, composition
+Anthony Gatel – Recording
+The Music Village, Brussels. September 2023.
+(c) SABAM 2024
+Executive producer : Théo Zipper
+CTZ004</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · avant-garde · contemporary jazz · improvised music · jazz · live recording · modern jazz · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/live-at-the-music-village?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ003 -->
+    <section class="album-page" id="album-momente" aria-labelledby="album-momente-heading" data-title="Momente">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a1442411661_2.jpg" alt="Cover artwork for Momente" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://simongroppe.bandcamp.com/album/momente?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/48kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+        <p>Limited-edition CD in a two-panel glossy card digisleeve with artwork and photography. CD + digital album, from €15.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-momente-heading" class="album-title">Momente</h1>
+          <p class="album-artist">Simon Groppe</p>
+          <p class="album-meta"><time datetime="2024-01-19">19 January 2024</time> · CTZ003</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=3806623325/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Momente" height="143" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://simongroppe.bandcamp.com/album/momente?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">&quot;Momente&quot; recounts key episodes in the life of pianist Simon Groppe. A solitary, introspective suite. A collaborator in projects such as Le Monde Merveilleux de Pépito, Aleph Quintet, and more recently Aka Moon, the musician presents here his first solo performance.
+Simon Groppe - piano
+Guillaume Desmet - mixage &amp; mastering
+Enregistré à la Conserve, Leuven
+(c) SABAM 2024
+Executive producer : Théo Zipper / Simon Groppe
+CTZ003
+The threat in the distance
+Internal crisis
+I&#x27;ve suspended the time curve
+Deep reflection in solitude
+Does the mask hide as much as it shows ?
+The apperrance of souls
+Crossed destinies
+Joyful existence
+Separation
+Connection with the afterlife
+Illusion
+The end of illusion
+Chaos
+Acceptance</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>experimental · avant-garde · contemporary jazz · improvised music · jazz · modern jazz · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://simongroppe.bandcamp.com/album/momente?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ002 -->
+    <section class="album-page" id="album-live-at-jazz-station" aria-labelledby="album-live-at-jazz-station-heading" data-title="Live at Jazz Station">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a0353546522_2.jpg" alt="Cover artwork for Live at Jazz Station" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/live-at-jazz-station?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/44.1kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-live-at-jazz-station-heading" class="album-title">Live at Jazz Station</h1>
+          <p class="album-artist">Théo Zipper &amp; Sauvage</p>
+          <p class="album-meta"><time datetime="2023-11-17">17 November 2023</time> · CTZ002</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=4156911091/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Live at Jazz Station" height="242" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/live-at-jazz-station?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>Credits</h2>
+            <div class="album-original">Aristide d&#x27;Agostino – Trumpet
+Abel Jednak – Alto saxophone
+Simon Groppe – Piano &amp; Rhodes
+Lucas Vanderputten – Drums
+Théo Zipper – Bass, composition &amp; mixing
+
+Benoit Courribet – Mastering
+Guillaume Desmet – Recording
+Jazz Station, Brussels. April 2022.
+
+(c) SABAM 2023
+Executive producer : Théo Zipper
+
+CTZ002</div>
+          </div>
+          <div class="album-block">
+            <h2>Press</h2>
+            <ul class="press-list">
+              <li>
+                <blockquote class="press-quote" lang="en">“The band clicks perfectly, and the desire to finally play this repertoire on stage is undeniable.”</blockquote>
+                <a class="press-source" href="https://theozipper.bandcamp.com/album/live-at-jazz-station" target="_blank" rel="noopener noreferrer">Jazzques · excerpt published on the album’s Bandcamp page ↗</a>
+              </li>
+            </ul>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>alternative · contemporary jazz · improvised music · jazz · live recording · modern jazz · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/live-at-jazz-station?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release: CTZ001 -->
+    <section class="album-page" id="album-promenade-solitaire" aria-labelledby="album-promenade-solitaire-heading" data-title="Promenade Solitaire">
+      <a class="back-link" href="#catalog">← Back to catalog</a>
+      <div class="album-layout">
+        <div class="album-cover-column">
+          <div class="artwork album-artwork"><img src="https://f4.bcbits.com/img/a1459525913_2.jpg" alt="Cover artwork for Promenade Solitaire" width="350" height="350" loading="lazy" decoding="async"></div>
+          <div class="album-buy">
+            <a class="bandcamp-link" href="https://theozipper.bandcamp.com/album/promenade-solitaire?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Listen / buy on Bandcamp ↗</a>
+        <p>Digital album · 24-bit/44.1kHz · from €7<br>Available to stream and download on Bandcamp.</p>
+          </div>
+        </div>
+        <div class="album-details">
+          <h1 id="album-promenade-solitaire-heading" class="album-title">Promenade Solitaire</h1>
+          <p class="album-artist">Théo Zipper</p>
+          <p class="album-meta"><time datetime="2023-09-22">22 September 2023</time> · CTZ001</p>
+          <div class="album-block album-listen">
+            <h2>Listen</h2>
+            <iframe class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=280917424/size=large/bgcol=ffffff/linkcol=333333/artwork=none/transparent=true/" title="Bandcamp player — Promenade Solitaire" height="242" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <noscript><p><a href="https://theozipper.bandcamp.com/album/promenade-solitaire?label=1517437216&amp;tab=music">Listen on Bandcamp</a></p></noscript>
+          </div>
+          <div class="album-block">
+            <h2>About / credits</h2>
+            <div class="album-original">Always on the edge of uncharted territory, Théo Zipper sets aside his bass for an album and presents his first creation for electric guitar. Entirely improvised, this album lies at the crossroads of free improvisation, ambient, and spectral soundscapes.
+Théo Zipper - guitar &amp; noise
+Benoit Courribet – mastering
+© SABAM 2023
+Executive Producer: Théo Zipper
+CTZ001</div>
+          </div>
+          <div class="album-block album-tags">
+            <h2>Tags</h2>
+            <p>electronic · experimental · ambient · avant-garde · free improvisation · improvised music · soundscapes · Brussels</p>
+          </div>
+          <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/promenade-solitaire?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div class="wrap">
-    <footer class="footer">Collectif Thöz Records · Brussels, Belgium</footer>
+    <footer class="footer">Thöz Records · Brussels, Belgium</footer>
   </div>
 
   <script>
     /* Navigation: URL hashes work on GitHub Pages, with browser back/forward.
        If JavaScript is unavailable, the sections remain readable as anchors. */
-    const pages = ["catalog", "artists", "info"];
+    const pageSections = Array.from(document.querySelectorAll("main > section"));
     const navLinks = document.querySelectorAll(".navigation [data-page]");
-    const headings = { catalog: "Catalog", artists: "Artists", info: "Info" };
+    const podcastFrames = document.querySelectorAll("#podcast iframe");
+    const albumFrames = document.querySelectorAll(".bandcamp-player");
+    const headings = { catalog: "Catalog", artists: "Artists", podcast: "Thöz Listening Sessions", info: "Info" };
 
     function showPage() {
       const hash = window.location.hash.slice(1);
-      const current = pages.includes(hash) ? hash : "catalog";
+      const current = pageSections.find(section => section.id === hash) || document.getElementById("catalog");
+      const navPage = current.classList.contains("album-page") ? "catalog" : current.classList.contains("artist-page") ? "artists" : current.id;
 
-      pages.forEach(page => {
-        document.getElementById(page).hidden = page !== current;
+      pageSections.forEach(section => {
+        section.hidden = section !== current;
       });
       navLinks.forEach(link => {
-        if (link.dataset.page === current) {
+        if (link.dataset.page === navPage) {
           link.setAttribute("aria-current", "page");
         } else {
           link.removeAttribute("aria-current");
         }
       });
-      document.title = headings[current] + " | Collectif Thöz Records";
+      podcastFrames.forEach(frame => {
+        if (current.id === "podcast") {
+          if (!frame.hasAttribute("src")) frame.setAttribute("src", frame.dataset.src);
+        } else {
+          frame.removeAttribute("src");
+        }
+      });
+      albumFrames.forEach(frame => {
+        if (current.contains(frame)) {
+          if (!frame.hasAttribute("src")) frame.setAttribute("src", frame.dataset.src);
+        } else {
+          frame.removeAttribute("src");
+        }
+      });
+      document.title = (current.dataset.title || headings[current.id] || "Thöz Records") + " | Thöz Records";
     }
 
     window.addEventListener("hashchange", () => {
