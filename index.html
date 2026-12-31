@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Thöz Records, an independent Brussels-based label for avant-garde, experimental and off-center music.">
-  <meta name="theme-color" content="#f6f5f2">
+  <meta name="theme-color" content="#000000">
   <title>Thöz Records</title>
   <style>
     /* ---------- Visual identity: edit these variables first ---------- */
     :root {
-      --paper: #f6f5f2;
-      --ink: #171717;
-      --muted: #555550;
-      --line: #c9c8c3;
-      --accent: #171717;
+      --paper: #000000;
+      --ink: #f00020;
+      --muted: #f00020;
+      --line: #71000d;
+      --accent: #ff202f;
       --font: Futura, "Century Gothic", "Trebuchet MS", Arial, sans-serif;
       --max-width: 1240px;
       --gutter: clamp(18px, 4vw, 58px);
@@ -21,7 +21,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { color-scheme: light; }
+    html { color-scheme: dark; background: var(--paper); }
     body {
       margin: 0;
       background: var(--paper);
@@ -113,7 +113,7 @@
     .entry-link { display: block; text-decoration: none; }
     .artwork {
       aspect-ratio: 1 / 1;
-      background: #e4e3df;
+      background: #000000;
       overflow: hidden;
     }
     .artwork img {
@@ -235,7 +235,7 @@
     .podcast-copy { max-width: 760px; font-size: 15px; line-height: 1.6; }
     .podcast-copy p { margin: 0 0 26px; }
     .podcast-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--gap); }
-    .video-frame { width: 100%; aspect-ratio: 16 / 9; background: #e4e3df; }
+    .video-frame { width: 100%; aspect-ratio: 16 / 9; background: #000000; }
     .video-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
     .podcast-episode { min-width: 0; }
     .podcast-episode h2 { font-size: 14px; line-height: 1.35; font-weight: 600; margin: 10px 0 6px; }
@@ -264,35 +264,64 @@
     .press-quote { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
     .press-list .press-source { font-weight: 400; color: var(--muted); font-size: 13px; }
     /* ---------- V4: oversized type-only artist index and compact players ---------- */
+    /* V6: single-line, heavy artist names with brief red-on-black slices. */
     .artist-name-list { list-style: none; padding: 0; margin: 0; }
     .artist-name-list li { margin: 0; }
     .artist-name-list a {
       display: block;
-      padding: .07em 0;
-      font-size: clamp(32px, 7.3vw, 102px);
+      position: relative;
+      padding: .10em 0;
+      font-size: clamp(17px, 6vw, 78px);
       font-weight: 700;
       letter-spacing: -.055em;
-      line-height: 1.01;
+      line-height: 1.04;
       text-transform: uppercase;
       text-decoration: none;
-      overflow-wrap: break-word;
-      transition: opacity 180ms ease;
+      white-space: nowrap;
+      transition: color 180ms ease;
     }
     .artist-name-list a:focus-visible { outline-offset: 3px; }
     @media (hover: hover) {
-      .artist-name-list a:hover { opacity: .53; }
+      .artist-name-list a:hover { color: var(--accent); }
+    }
+    .artist-glitch-layer {
+      position: absolute;
+      inset: 0;
+      padding: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--paper);
+      opacity: 0;
+      animation: artist-glitch-hit 9s steps(1, end) infinite;
+      animation-delay: var(--glitch-delay, 0s);
+    }
+    .artist-glitch-layer span { display: inline-block; }
+    .artist-glitch-top { clip-path: inset(27% 0 56% 0); }
+    .artist-glitch-top span { transform: translateX(.13em); }
+    .artist-glitch-bottom { clip-path: inset(61% 0 26% 0); }
+    .artist-glitch-bottom span { transform: translateX(-.09em); }
+    .artist-name-list li:nth-child(2) { --glitch-delay: -1s; }
+    .artist-name-list li:nth-child(3) { --glitch-delay: -2s; }
+    .artist-name-list li:nth-child(4) { --glitch-delay: -3s; }
+    .artist-name-list li:nth-child(5) { --glitch-delay: -4s; }
+    .artist-name-list li:nth-child(6) { --glitch-delay: -5s; }
+    .artist-name-list li:nth-child(7) { --glitch-delay: -6s; }
+    .artist-name-list li:nth-child(8) { --glitch-delay: -7s; }
+    .artist-name-list li:nth-child(9) { --glitch-delay: -8s; }
+    @keyframes artist-glitch-hit {
+      0% { opacity: 0; }
+      94% { opacity: 1; }
+      96.6%, 100% { opacity: 0; }
     }
     @media (max-width: 540px) {
-      .artist-name-list a { font-size: clamp(25px, 7.5vw, 42px); padding: .13em 0; line-height: 1.04; }
+      .artist-name-list a { font-size: clamp(15px, 5.9vw, 32px); padding: .13em 0; line-height: 1.08; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .artist-glitch-layer { display: none; animation: none; }
     }
     .press-translation { color: var(--muted); font-size: 12px; }
     /* ---------- V5: logo-only home page ---------- */
     body.home-view {
-      --paper: #070707;
-      --ink: #fafafa;
-      --muted: #ababab;
-      --line: #333;
-      --accent: #fff;
       color-scheme: dark;
       min-height: 100vh;
       min-height: 100svh;
@@ -309,7 +338,7 @@
     }
     body.home-view .site-footer-wrap { display: none; }
     #home {
-      background: #070707;
+      background: #000000;
       display: grid;
       flex: 1 0 auto;
       place-items: center;
@@ -551,15 +580,15 @@
     <section id="artists" aria-labelledby="artists-heading">
       <h1 class="section-heading" id="artists-heading">Artists</h1>
       <ul class="artist-name-list">
-        <li><a href="#artist-theo-zipper">THÉO ZIPPER</a></li>
-        <li><a href="#artist-simon-groppe">SIMON GROPPE</a></li>
-        <li><a href="#artist-manuel-hermia">MANUEL HERMIA</a></li>
-        <li><a href="#artist-damien-brassart">DAMIEN BRASSART</a></li>
-        <li><a href="#artist-ova">OVA</a></li>
-        <li><a href="#artist-aristide-dagostino">ARISTIDE D&#x27;AGOSTINO</a></li>
-        <li><a href="#artist-fred-raby">FRED RABY</a></li>
-        <li><a href="#artist-brice-clausse">BRICE CLAUSSE</a></li>
-        <li><a href="#artist-fred-becker">FRED BECKER</a></li>
+        <li><a href="#artist-theo-zipper"><span class="artist-name-text">THÉO ZIPPER</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>THÉO ZIPPER</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>THÉO ZIPPER</span></span></a></li>
+        <li><a href="#artist-simon-groppe"><span class="artist-name-text">SIMON GROPPE</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>SIMON GROPPE</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>SIMON GROPPE</span></span></a></li>
+        <li><a href="#artist-manuel-hermia"><span class="artist-name-text">MANUEL HERMIA</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>MANUEL HERMIA</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>MANUEL HERMIA</span></span></a></li>
+        <li><a href="#artist-damien-brassart"><span class="artist-name-text">DAMIEN BRASSART</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>DAMIEN BRASSART</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>DAMIEN BRASSART</span></span></a></li>
+        <li><a href="#artist-ova"><span class="artist-name-text">OVA</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>OVA</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>OVA</span></span></a></li>
+        <li><a href="#artist-aristide-dagostino"><span class="artist-name-text">ARISTIDE D&#x27;AGOSTINO</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>ARISTIDE D&#x27;AGOSTINO</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>ARISTIDE D&#x27;AGOSTINO</span></span></a></li>
+        <li><a href="#artist-fred-raby"><span class="artist-name-text">FRED RABY</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>FRED RABY</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>FRED RABY</span></span></a></li>
+        <li><a href="#artist-brice-clausse"><span class="artist-name-text">BRICE CLAUSSE</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>BRICE CLAUSSE</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>BRICE CLAUSSE</span></span></a></li>
+        <li><a href="#artist-fred-becker"><span class="artist-name-text">FRED BECKER</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>FRED BECKER</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>FRED BECKER</span></span></a></li>
       </ul>
     </section>
 
@@ -1882,22 +1911,32 @@ Executive Producer: Théo Zipper</p>
         for (const wall of walls) paintPath([wall.quad], wall.color, true);
         paintPath(near, gray(242 + Math.abs(co) * 12), false);
 
-        // An occasional, very small monochrome horizontal displacement.
-        // Each event lasts about 0.12 s, and never flashes the full screen.
-        const cycle = time % 9.1;
-        if (allowGlitch && scratchCtx && cycle >= 8.86 && cycle < 8.98) {
-          const nth = Math.floor(time / 9.1);
-          const y = Math.round((210 + (nth % 3) * 67) * pixelScale);
-          const height = Math.max(2, Math.round(7 * pixelScale));
-          const shift = Math.round((nth % 2 ? -3 : 3) * pixelScale);
-          scratch.width = canvas.width;
-          scratch.height = height;
-          scratchCtx.clearRect(0, 0, scratch.width, height);
-          scratchCtx.drawImage(canvas, 0, y, canvas.width, height, 0, 0, canvas.width, height);
+        // Regular monochrome slice displacement: two staggered bands,
+        // with a brief stronger hit and a smaller follow-through.
+        // No full-screen flashing; reduced-motion and pause still disable it.
+        const glitchPeriod = 3.2;
+        const cycle = time % glitchPeriod;
+        if (allowGlitch && scratchCtx && time >= glitchPeriod && cycle < 0.24) {
+          const nth = Math.floor(time / glitchPeriod);
+          const direction = nth % 2 ? -1 : 1;
+          const strength = cycle < 0.13 ? 1 : 0.52;
+          const bands = [
+            { y: 205 + (nth % 3) * 31, height: 15, offset: direction * 19 },
+            { y: 350 + (nth % 3) * 29, height: 9, offset: -direction * 12 }
+          ];
           ctx.save();
           ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.clearRect(0, y, canvas.width, height);
-          ctx.drawImage(scratch, shift, y);
+          for (const band of bands) {
+            const y = Math.round(band.y * pixelScale);
+            const height = Math.max(2, Math.round(band.height * pixelScale));
+            const shift = Math.round(band.offset * strength * pixelScale);
+            scratch.width = canvas.width;
+            scratch.height = height;
+            scratchCtx.clearRect(0, 0, scratch.width, height);
+            scratchCtx.drawImage(canvas, 0, y, canvas.width, height, 0, 0, canvas.width, height);
+            ctx.clearRect(0, y, canvas.width, height);
+            ctx.drawImage(scratch, shift, y);
+          }
           ctx.restore();
         }
       }
@@ -1987,7 +2026,7 @@ Executive Producer: Théo Zipper</p>
         }
       });
       document.title = isHome ? "Thöz Records" : (current.dataset.title || headings[current.id] || "Thöz Records") + " | Thöz Records";
-      document.querySelector('meta[name="theme-color"]').setAttribute("content", isHome ? "#070707" : "#f6f5f2");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
     }
 
     window.addEventListener("hashchange", () => {
