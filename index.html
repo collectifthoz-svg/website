@@ -394,37 +394,38 @@
       #home { padding-block: 22px; }
       .home-logo { width: min(88vw, 61vh, 590px); width: min(88vw, 61svh, 590px); }
     }
-    /* ---------- V12: sparse, higher-contrast TV snow with subdued diffuse vignette (homepage only) ---------- */
-    body.home-view {
+    /* ---------- V13: animated TV snow and static scanlines throughout the site ---------- */
+    body {
       isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
     }
-    body.home-view::before,
-    body.home-view::after {
+    body::before,
+    body::after {
       content: "";
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
     }
-    body.home-view::before {
+    body::before {
       background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22216%22%20height%3D%22216%22%20viewBox%3D%220%200%20216%20216%22%3E%3Cfilter%20color-interpolation-filters%3D%22sRGB%22%20id%3D%22grain%22%20x%3D%220%25%22%20y%3D%220%25%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.91%20.79%22%20numOctaves%3D%223%22%20seed%3D%2237%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%228.8%22%20intercept%3D%22-4.95%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%228.8%22%20intercept%3D%22-4.95%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%228.8%22%20intercept%3D%22-4.95%22%2F%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%220%22%20intercept%3D%221%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23grain%29%22%2F%3E%3C%2Fsvg%3E");
       background-repeat: repeat;
       background-size: 244px 244px;
       opacity: .115;
       animation: thoz-vhs-grain 1.1s steps(1, end) infinite;
     }
-    body.home-view::after {
+    body::after {
       background-image:
         radial-gradient(ellipse at 50% 46%, rgba(0,0,0,.26) 12%, rgba(0,0,0,.33) 55%, rgba(0,0,0,.46) 100%),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,.55) 2px, rgba(0,0,0,.55) 3px),
-        linear-gradient(to bottom, transparent 8%, rgba(255,255,255,.004) 36%, rgba(255,255,255,.010) 47%, rgba(0,0,0,.24) 48%, rgba(0,0,0,.37) 50%, transparent 58%);
-      background-size: 100% 100%, 100% 3px, 100% 160px;
-      background-repeat: no-repeat, repeat, no-repeat;
-      background-position: center, 0 0, 0 -160px;
-      animation: thoz-vhs-tracking 12s linear infinite;
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,.55) 2px, rgba(0,0,0,.55) 3px);
+      background-size: 100% 100%, 100% 3px;
+      background-repeat: no-repeat, repeat;
+      background-position: center, 0 0;
     }
-    body.home-view .site-header,
-    body.home-view main {
+    body > .site-header,
+    body > main,
+    body > .site-footer-wrap {
       position: relative;
       z-index: 1;
     }
@@ -441,12 +442,8 @@
       88% { background-position: 16px -42px; }
       100% { background-position: 0 0; }
     }
-    @keyframes thoz-vhs-tracking {
-      0%, 15% { background-position: center, 0 0, 0 -160px; }
-      83%, 100% { background-position: center, 0 0, 0 calc(100vh + 160px); }
-    }
     @media (prefers-reduced-motion: reduce) {
-      body.home-view::before, body.home-view::after { animation: none; }
+      body::before, body::after { animation: none; }
     }
 
     /* ---------- V8: cinematic sans-serif typography and artist profiles ---------- */
