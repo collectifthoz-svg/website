@@ -263,6 +263,7 @@
     .podcast-episode { min-width: 0; }
     .podcast-episode h2 { font-size: 14px; line-height: 1.35; font-weight: 600; margin: 10px 0 6px; }
     .podcast-episode a { font-size: 12px; color: var(--muted); text-underline-offset: 3px; }
+    .podcast-guest { margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
     @media (max-width: 850px) {
       .album-layout { grid-template-columns: minmax(0, 270px) minmax(0, 1fr); }
       .podcast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -393,7 +394,7 @@
       #home { padding-block: 22px; }
       .home-logo { width: min(88vw, 61vh, 590px); width: min(88vw, 61svh, 590px); }
     }
-    /* ---------- V11: low-light VHS texture with subdued, diffuse vignette (homepage only) ---------- */
+    /* ---------- V12: sparse, higher-contrast TV snow with subdued diffuse vignette (homepage only) ---------- */
     body.home-view {
       isolation: isolate;
     }
@@ -406,10 +407,10 @@
       pointer-events: none;
     }
     body.home-view::before {
-      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22216%22%20height%3D%22216%22%20viewBox%3D%220%200%20216%20216%22%3E%3Cfilter%20color-interpolation-filters%3D%22sRGB%22%20id%3D%22grain%22%20x%3D%220%25%22%20y%3D%220%25%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.91%20.79%22%20numOctaves%3D%223%22%20seed%3D%2237%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%224.3%22%20intercept%3D%22-2.05%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%224.3%22%20intercept%3D%22-2.05%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%224.3%22%20intercept%3D%22-2.05%22%2F%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%220%22%20intercept%3D%221%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23grain%29%22%2F%3E%3C%2Fsvg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22216%22%20height%3D%22216%22%20viewBox%3D%220%200%20216%20216%22%3E%3Cfilter%20color-interpolation-filters%3D%22sRGB%22%20id%3D%22grain%22%20x%3D%220%25%22%20y%3D%220%25%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.91%20.79%22%20numOctaves%3D%223%22%20seed%3D%2237%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%228.8%22%20intercept%3D%22-4.95%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%228.8%22%20intercept%3D%22-4.95%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%228.8%22%20intercept%3D%22-4.95%22%2F%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%220%22%20intercept%3D%221%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23grain%29%22%2F%3E%3C%2Fsvg%3E");
       background-repeat: repeat;
-      background-size: 216px 216px;
-      opacity: .055;
+      background-size: 244px 244px;
+      opacity: .115;
       animation: thoz-vhs-grain 1.1s steps(1, end) infinite;
     }
     body.home-view::after {
@@ -765,6 +766,7 @@
           <div class="video-frame"><iframe loading="lazy" data-src="https://www.youtube-nocookie.com/embed/iZC4GADVCV4" src="https://www.youtube-nocookie.com/embed/iZC4GADVCV4" title="THÖZ LISTENING SESSION #2 : DAMIEN BRASSART" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
           <h2>THÖZ LISTENING SESSION #2 : DAMIEN BRASSART</h2>
           <a href="https://www.youtube.com/watch?v=iZC4GADVCV4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          <p class="podcast-guest">Guest curator : Tim Deman</p>
         </article>
         <article class="podcast-episode">
           <div class="video-frame"><iframe loading="lazy" data-src="https://www.youtube-nocookie.com/embed/vNWdaq5thJg" src="https://www.youtube-nocookie.com/embed/vNWdaq5thJg" title="THÖZ LISTENING SESSION #3 : FRICTION (Simon Groppe &amp; Théo Zipper)" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -780,7 +782,7 @@
       <div class="info-layout">
         <div class="info-text">
           <div class="info-copy">
-            <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe, Thöz Records is a Brussels-based, DIY, non-profit association.</p>
+            <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe,<br>Thöz&nbsp;Records is a Brussels-based, DIY, non-profit association.</p>
             <p>Operating as a structure for mutual support, artistic exchange and resistance, the label advocates collective action and solidarity to bring avant-garde, experimental and off-center music to light and give it greater visibility.</p>
           </div>
           <div class="info-links">
