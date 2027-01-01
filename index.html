@@ -8,7 +8,7 @@
   <title>Thöz Records</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Belleza&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     /* ---------- Visual identity: edit these variables first ---------- */
     :root {
@@ -18,7 +18,7 @@
       --line: #71000d;
       --accent: #ff202f;
       --display-font: Futura, "Century Gothic", "Trebuchet MS", Arial, sans-serif;
-      --font: "Belleza", "Helvetica Neue", Arial, sans-serif;
+      --font: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
       --max-width: 1240px;
       --gutter: clamp(18px, 4vw, 58px);
       --gap: clamp(14px, 2.4vw, 30px);
@@ -299,6 +299,7 @@
     .press-list .press-source { font-weight: 400; color: var(--muted); font-size: 13px; }
     /* ---------- V4: oversized type-only artist index and compact players ---------- */
     /* V6: single-line, heavy artist names with brief red-on-black slices. */
+    .artist-index-intro { margin: 0 0 20px; font-size: 14px; line-height: 1.5; text-align: justify; text-align-last: start; }
     .artist-name-list { list-style: none; padding: 0; margin: 0; }
     .artist-name-list li { margin: 0; }
     .artist-name-list a {
@@ -462,9 +463,10 @@
     .entry-title { letter-spacing: .025em; }
     .album-title { letter-spacing: .015em; }
     .artist-heading {
+      font-family: var(--display-font);
       font-size: clamp(24px, 3.2vw, 36px);
-      font-weight: 600;
-      letter-spacing: .025em;
+      font-weight: 700;
+      letter-spacing: -.055em;
       line-height: 1.15;
       overflow-wrap: anywhere;
       margin-bottom: 20px;
@@ -540,7 +542,7 @@
       <nav class="navigation" aria-label="Main navigation">
         <a href="#catalog" data-page="catalog" aria-current="page">catalog</a>
         <a href="#artists" data-page="artists">artists</a>
-        <a href="https://collectifthoz.bandcamp.com/">shop</a>
+        <a href="https://collectifthoz.bandcamp.com/" target="_blank" rel="noopener noreferrer" aria-label="shop (opens in a new tab)">shop</a>
         <a href="#podcast" data-page="podcast">podcast</a>
         <a href="#info" data-page="info">info</a>
       </nav>
@@ -740,6 +742,7 @@
     <!-- ARTISTS: edit or add entries in this list. -->
     <section id="artists" aria-labelledby="artists-heading">
       <h1 class="section-heading" id="artists-heading">artists</h1>
+      <p class="artist-index-intro">Click an artist’s name for their biography and releases on Thöz Records.</p>
       <ul class="artist-name-list">
         <li><a href="#artist-theo-zipper"><span class="artist-name-text">THÉO ZIPPER</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>THÉO ZIPPER</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>THÉO ZIPPER</span></span></a></li>
         <li><a href="#artist-simon-groppe"><span class="artist-name-text">SIMON GROPPE</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>SIMON GROPPE</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>SIMON GROPPE</span></span></a></li>
@@ -789,8 +792,7 @@
       <div class="info-layout">
         <div class="info-text">
           <div class="info-copy">
-            <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe,<br>Thöz&nbsp;Records is a Brussels-based, DIY, non-profit association.</p>
-            <p>Operating as a structure for mutual support, artistic exchange and resistance, the label advocates collective action and solidarity to bring avant-garde, experimental and off-center music to light and give it greater visibility.</p>
+            <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe,<br>Thöz&nbsp;Records is a Brussels-based, DIY, non-profit association. Operating as a structure for mutual support, artistic exchange and resistance, the label advocates collective action and solidarity to bring avant-garde, experimental and off-center music to light and give it greater visibility.</p>
           </div>
           <div class="info-links">
             <a href="https://collectifthoz.bandcamp.com/contact?b=1517437216&amp;n=Collectif%20Th%C3%B6z%20Records">Contact</a>
