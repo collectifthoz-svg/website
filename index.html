@@ -482,6 +482,31 @@
       .artist-portrait { max-width: min(265px, 100%); }
       .artist-heading { margin-bottom: 16px; }
     }
+
+    /* ---------- V9: linked album credits, new artists, clean info logo ---------- */
+    .album-artist a { text-decoration: underline; text-underline-offset: .17em; }
+    .album-artist a:hover { color: var(--accent); }
+    .artist-name-list li:nth-child(10) { --glitch-delay: -2.5s; }
+    .artist-name-list li:nth-child(11) { --glitch-delay: -5.5s; }
+    .artist-name-list li:nth-child(12) { --glitch-delay: -7.5s; }
+    .artist-upcoming { font-size: 15px; margin: 0; }
+    .info-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: clamp(20px, 4vw, 48px);
+      align-items: start;
+    }
+    .info-text { min-width: 0; }
+    .info-logo {
+      width: 100%;
+      max-width: 420px;
+      justify-self: center;
+      background: transparent;
+    }
+    @media (max-width: 700px) {
+      .info-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .info-logo { width: min(76vw, 340px); max-width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -516,7 +541,7 @@
          album page link, artwork URL, title, artist and date.
          Then add its corresponding album section below. -->
     <section id="catalog" aria-labelledby="catalog-heading">
-      <h1 class="section-heading" id="catalog-heading">Catalog</h1>
+      <h1 class="section-heading" id="catalog-heading">catalog</h1>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-nine-and-half-short-songs-for-midi-keyboard">
@@ -691,7 +716,7 @@
 
     <!-- ARTISTS: edit or add entries in this list. -->
     <section id="artists" aria-labelledby="artists-heading">
-      <h1 class="section-heading" id="artists-heading">Artists</h1>
+      <h1 class="section-heading" id="artists-heading">artists</h1>
       <ul class="artist-name-list">
         <li><a href="#artist-theo-zipper"><span class="artist-name-text">THÉO ZIPPER</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>THÉO ZIPPER</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>THÉO ZIPPER</span></span></a></li>
         <li><a href="#artist-simon-groppe"><span class="artist-name-text">SIMON GROPPE</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>SIMON GROPPE</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>SIMON GROPPE</span></span></a></li>
@@ -702,12 +727,15 @@
         <li><a href="#artist-fred-raby"><span class="artist-name-text">FRED RABY</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>FRED RABY</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>FRED RABY</span></span></a></li>
         <li><a href="#artist-brice-clausse"><span class="artist-name-text">BRICE CLAUSSE</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>BRICE CLAUSSE</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>BRICE CLAUSSE</span></span></a></li>
         <li><a href="#artist-fred-becker"><span class="artist-name-text">FRED BECKER</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>FRED BECKER</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>FRED BECKER</span></span></a></li>
+        <li><a href="#artist-erik-vermeulen"><span class="artist-name-text">ERIK VERMEULEN</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>ERIK VERMEULEN</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>ERIK VERMEULEN</span></span></a></li>
+        <li><a href="#artist-diogo-q-alexandre"><span class="artist-name-text">DIOGO Q. ALEXANDRE</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>DIOGO Q. ALEXANDRE</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>DIOGO Q. ALEXANDRE</span></span></a></li>
+        <li><a href="#artist-joseph-nowell"><span class="artist-name-text">JOSEPH NOWELL</span><span class="artist-glitch-layer artist-glitch-top" aria-hidden="true"><span>JOSEPH NOWELL</span></span><span class="artist-glitch-layer artist-glitch-bottom" aria-hidden="true"><span>JOSEPH NOWELL</span></span></a></li>
       </ul>
     </section>
 
     <!-- PODCAST: verified videos from the label's Thöz Listening Sessions playlist. -->
     <section id="podcast" aria-labelledby="podcast-heading">
-      <h1 class="section-heading podcast-title" id="podcast-heading">Thöz Listening Sessions</h1>
+      <h1 class="section-heading podcast-title" id="podcast-heading">thöz listening sessions</h1>
       <p class="podcast-curator">curated by Soulableta</p>
       <div class="podcast-copy">
         <p>Hosted by music nerd, DJ, record shop owner Soulableta (Kiosk Radio), Thöz Listening Sessions focused on recordings released through the ever-growing Thöz Records’ catalogue. Set in an intimate, high-quality listening environment, the session moves between listening and conversation, as the artist revisits the making of this work, its place within their broader artistic trajectory, and the influences that shaped its sound, before opening into a shared exchange with the audience. Recorded live at Jazz Station, Brussels.</p>
@@ -733,16 +761,26 @@
 
     <!-- INFO: label statement and verified public links. -->
     <section id="info" aria-labelledby="info-heading">
-      <h1 class="section-heading" id="info-heading">Info</h1>
-      <div class="info-copy">
-        <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe, Thöz Records is a Brussels-based, DIY, non-profit association.</p>
-        <p>Operating as a structure for mutual support, artistic exchange and resistance, the label advocates collective action and solidarity to bring avant-garde, experimental and off-center music to light and give it greater visibility.</p>
-      </div>
-      <div class="info-links">
-        <a href="https://collectifthoz.bandcamp.com/contact?b=1517437216&amp;n=Collectif%20Th%C3%B6z%20Records">Contact</a>
-        <a href="https://www.instagram.com/collectifthoz/">Instagram</a>
-        <a href="https://www.youtube.com/@collectifthoz">YouTube</a>
-        <a href="https://collectifthoz.bandcamp.com/">Bandcamp</a>
+      <h1 class="section-heading" id="info-heading">info</h1>
+      <div class="info-layout">
+        <div class="info-text">
+          <div class="info-copy">
+            <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe, Thöz Records is a Brussels-based, DIY, non-profit association.</p>
+            <p>Operating as a structure for mutual support, artistic exchange and resistance, the label advocates collective action and solidarity to bring avant-garde, experimental and off-center music to light and give it greater visibility.</p>
+          </div>
+          <div class="info-links">
+            <a href="https://collectifthoz.bandcamp.com/contact?b=1517437216&amp;n=Collectif%20Th%C3%B6z%20Records">Contact</a>
+            <a href="https://www.instagram.com/collectifthoz/">Instagram</a>
+            <a href="https://www.youtube.com/@collectifthoz">YouTube</a>
+            <a href="https://collectifthoz.bandcamp.com/">Bandcamp</a>
+          </div>
+        </div>
+        <button id="info-logo" class="home-logo info-logo" type="button" aria-label="Thöz Records logo" title="Thöz Records" disabled>
+          <svg id="info-fallback" class="home-logo-visual" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+            <path fill="#ffffff" fill-rule="evenodd" d="M317.19 160.67 L328.87 160.14 L340.86 160.14 L352.57 160.63 L363.70 161.73 L374.33 163.33 L384.42 165.47 L393.93 168.19 L402.93 171.42 L411.55 175.03 L419.79 179.01 L427.68 183.36 L435.23 188.04 L442.43 193.06 L449.26 198.45 L455.80 204.15 L462.07 210.10 L467.99 216.42 L473.60 223.03 L478.84 230.01 L483.70 237.39 L488.19 245.12 L492.30 253.25 L496.07 261.70 L499.43 270.57 L502.37 279.86 L504.85 289.61 L506.88 299.80 L508.62 310.30 L510.03 321.11 L510.90 332.47 L511.22 344.35 L511.16 356.39 L510.67 368.12 L509.68 379.36 L508.34 390.25 L506.56 400.69 L504.27 410.63 L501.67 420.25 L498.79 429.60 L495.52 438.57 L491.85 447.12 L487.82 455.32 L483.52 463.25 L478.91 470.86 L473.95 478.13 L468.71 485.12 L463.18 491.82 L457.32 498.19 L451.19 504.29 L444.74 510.07 L437.81 515.37 L430.50 520.28 L422.98 524.99 L415.27 529.51 L407.38 533.84 L399.23 537.93 L390.74 541.67 L381.99 545.15 L372.97 548.35 L363.56 551.17 L353.73 553.57 L343.51 555.57 L332.97 557.25 L322.06 558.46 L310.80 558.99 L299.43 559.03 L288.00 558.67 L276.84 557.71 L266.28 556.06 L256.32 553.79 L246.79 551.09 L237.64 548.01 L228.90 544.53 L220.55 540.65 L212.55 536.42 L204.91 531.83 L197.69 526.82 L190.89 521.40 L184.48 515.58 L178.35 509.48 L172.48 503.12 L166.95 496.42 L161.72 489.42 L156.82 482.10 L152.29 474.39 L148.17 466.29 L144.45 457.78 L141.06 448.94 L138.02 439.76 L135.40 430.14 L133.23 420.08 L131.44 409.64 L130.03 398.83 L129.14 387.49 L128.79 375.64 L128.83 363.60 L129.31 351.86 L130.30 340.63 L131.65 329.75 L133.41 319.27 L135.60 309.24 L138.10 299.51 L140.95 290.13 L144.13 281.09 L147.65 272.37 L151.53 264.03 L155.75 256.02 L160.29 248.34 L165.20 241.02 L170.43 234.01 L175.96 227.32 L181.87 221.00 L188.14 215.04 L194.65 209.32 L201.33 203.77 L208.31 198.53 L215.66 193.65 L223.33 189.09 L231.35 184.88 L239.60 180.91 L248.04 177.12 L256.81 173.66 L266.00 170.61 L275.53 167.92 L285.39 165.56 L295.62 163.56 L306.17 161.88Z M448.89 376.71 L449.28 367.50 L449.44 358.15 L449.26 348.82 L448.81 339.67 L448.18 330.68 L447.27 321.97 L446.08 313.54 L444.71 305.29 L443.12 297.26 L441.18 289.58 L439.04 282.10 L436.78 274.74 L434.31 267.59 L431.50 260.78 L428.44 254.22 L425.16 247.89 L421.67 241.76 L417.93 235.88 L413.84 230.34 L409.53 225.03 L405.04 219.90 L400.26 215.07 L395.05 210.65 L389.49 206.59 L383.66 202.80 L377.55 199.30 L371.12 196.11 L364.33 193.28 L357.13 190.86 L349.56 188.81 L341.71 187.04 L333.52 185.61 L324.84 184.71 L315.94 184.35 L307.53 184.76 L299.95 186.37 L292.93 188.86 L286.22 191.76 L279.77 194.93 L273.55 198.33 L267.58 201.98 L261.93 205.95 L256.56 210.20 L251.32 214.58 L246.18 219.06 L241.25 223.75 L236.62 228.74 L232.24 233.98 L228.08 239.44 L224.10 245.08 L220.25 250.85 L216.61 256.83 L213.25 263.08 L210.11 269.56 L207.15 276.23 L204.39 283.09 L201.81 290.12 L199.47 297.40 L197.46 305.01 L195.66 312.84 L193.98 320.77 L192.52 328.93 L191.44 337.47 L190.78 346.43 L190.51 355.77 L190.51 365.27 L190.77 374.61 L191.37 383.63 L192.18 392.44 L193.08 401.16 L194.09 409.77 L195.32 418.16 L196.89 426.21 L198.82 433.90 L200.96 441.38 L203.17 448.79 L205.49 456.08 L208.13 463.06 L211.09 469.73 L214.19 476.25 L217.54 482.52 L221.21 488.47 L225.12 494.18 L229.19 499.72 L233.60 504.94 L238.41 509.74 L243.54 514.23 L248.92 518.47 L254.61 522.40 L260.65 525.98 L267.03 529.22 L273.83 532.04 L281.05 534.44 L288.66 536.44 L296.60 538.12 L305.02 539.33 L314.09 539.86 L323.47 539.86 L332.53 539.33 L340.93 538.10 L348.78 536.34 L356.23 534.17 L363.23 531.55 L369.81 528.51 L376.04 525.12 L381.94 521.40 L387.48 517.32 L392.76 512.98 L397.79 508.39 L402.48 503.46 L406.88 498.24 L411.04 492.77 L414.96 487.08 L418.64 481.14 L422.01 474.89 L425.25 468.51 L428.38 462.02 L431.24 455.26 L433.90 448.30 L436.46 441.24 L438.83 434.00 L440.95 426.49 L442.83 418.75 L444.48 410.78 L446.03 402.71 L447.39 394.46 L448.33 385.77Z M257.33 80.92 L263.61 80.52 L269.84 81.27 L275.33 83.04 L279.97 85.68 L283.79 89.15 L286.84 93.38 L289.19 98.30 L290.78 103.86 L291.36 109.89 L290.73 115.88 L288.98 121.27 L286.31 125.88 L282.92 129.77 L278.77 132.90 L273.87 135.27 L268.31 136.86 L262.29 137.44 L256.32 136.79 L250.95 135.02 L246.32 132.37 L242.41 129.00 L239.28 124.85 L236.90 119.96 L235.31 114.40 L234.73 108.37 L235.33 102.36 L237.01 96.89 L239.60 92.21 L243.02 88.35 L247.11 85.15 L251.80 82.57Z M372.09 80.93 L378.34 80.57 L384.54 81.36 L390.08 83.08 L394.81 85.62 L398.81 88.91 L402.08 92.92 L404.55 97.72 L406.06 103.36 L406.39 109.64 L405.57 115.82 L403.76 121.26 L401.10 125.88 L397.70 129.77 L393.55 132.90 L388.65 135.27 L383.10 136.86 L377.08 137.44 L371.11 136.79 L365.73 135.02 L361.10 132.37 L357.20 129.00 L354.06 124.85 L351.68 119.96 L350.09 114.40 L349.52 108.38 L350.16 102.41 L351.94 97.03 L354.58 92.40 L357.92 88.46 L361.92 85.18 L366.58 82.57Z"/>
+          </svg>
+          <canvas id="info-canvas" class="home-logo-visual" width="640" height="640" aria-hidden="true" hidden></canvas>
+        </button>
       </div>
     </section>
 
@@ -867,8 +905,7 @@
           <div class="artist-portrait-image"><img src="https://f4.bcbits.com/img/0041719902_10.jpg" alt="Portrait of Simon Groppe" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
         </figure>
         <div class="artist-bio">
-          <p>Partner of Fabrizio Cassol, Aka Moon,<br>
-Adèle Viret, Aleph Quintet, Pierre-Antoine Savoyat ... Pianist Simon Groppe is digging his way into the world of improvisation threw a bunch of styles and artists, with a RESEARCH state of mind.</p>
+          <p>Partner of Fabrizio Cassol, Aka Moon, Adèle Viret, Aleph Quintet, Pierre-Antoine Savoyat ... Pianist Simon Groppe is digging his way into the world of improvisation threw a bunch of styles and artists, with a RESEARCH state of mind. He has been the co-founder of Thöz Records since 2023.</p>
           <p class="artist-source"><a href="https://simongroppe.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp</a></p>
         </div>
       </div>
@@ -1109,6 +1146,76 @@ Adèle Viret, Aleph Quintet, Pierre-Antoine Savoyat ... Pianist Simon Groppe is 
       </ul>
     </section>
 
+    <section class="artist-page" id="artist-erik-vermeulen" aria-labelledby="artist-erik-vermeulen-heading" data-title="Erik Vermeulen">
+      <a class="back-link" href="#artists">← Back to artists</a>
+      <h1 class="section-heading artist-heading" id="artist-erik-vermeulen-heading">Erik Vermeulen</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://jazzinbelgium.be/public/pictures/musician/470/o9BEVUGEDvuSijKBrjLLnFcIUIFnTgxY16aY6o2E-500x500.jpg" alt="Portrait of Erik Vermeulen" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+          <figcaption class="artist-portrait-credit">Photo source: <a href="https://jazzinbelgium.be/public/en/people/musicians/470/erik-vermeulen" target="_blank" rel="noopener noreferrer">© Jos L. Knaepen · JazzInBelgium</a></figcaption>
+        </figure>
+        <div class="artist-bio">
+          <p>Erik Vermeulen is a Belgian pianist, composer and improviser. Originally a cellist, he moved to piano and began leading his own trio at the age of twenty with bassist Hein Van de Geyn and drummer Dré Pallemaerts. Since then, his work has encompassed jazz, contemporary music and free improvisation, through solo projects, duos and ensembles.</p>
+          <p>His collaborators have included Ben Sluijs, Pierre Bernard, Eric Thielemans, Joe Lovano, Art Farmer and Clark Terry. He received the Belgian Django d’Or in 2003, and his trio album Live Chroma won the 2009 Klara music prize in the jazz category. He has also taught piano at the conservatories of Ghent and Antwerp.</p>
+          <p class="artist-source"><a href="https://jazzinbelgium.be/public/en/people/musicians/470/erik-vermeulen" target="_blank" rel="noopener noreferrer">JazzInBelgium</a> · <a href="https://simongroppe.bandcamp.com/album/structures" target="_blank" rel="noopener noreferrer">Bandcamp</a></p>
+        </div>
+      </div>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="#album-structures">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a4032404595_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
+              <span class="entry-title">Structures</span>
+              <span class="entry-subtitle">Erik Vermeulen &amp; Simon Groppe</span>
+              <time class="entry-date" datetime="2026-07-18">18 July 2026</time>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="artist-page" id="artist-diogo-q-alexandre" aria-labelledby="artist-diogo-q-alexandre-heading" data-title="Diogo Q. Alexandre">
+      <a class="back-link" href="#artists">← Back to artists</a>
+      <h1 class="section-heading artist-heading" id="artist-diogo-q-alexandre-heading">Diogo Q. Alexandre</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://ugc.production.linktr.ee/y6ZgKmcjRKyCm56IZGiI_RVNG6Q8H3qD3IWOC?io=true&amp;size=avatar-v3_0" alt="Portrait of Diogo Q. Alexandre" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+          <figcaption class="artist-portrait-credit">Photo source: <a href="https://linktr.ee/diogoalexandrums" target="_blank" rel="noopener noreferrer">Official artist profile</a></figcaption>
+        </figure>
+        <div class="artist-bio">
+          <p>Diogo Q. Alexandre is a Portuguese drummer, composer, improviser and sound designer from Leiria. His work moves between contemporary jazz and experimental music, with a particular focus on the creative possibilities of rhythm, texture and spontaneous composition.</p>
+          <p>He studied in Leiria, Coimbra and Lisbon and has collaborated with musicians such as Bram De Looze, João Barradas, Fabrizio Cassol, Ben Van Gelder and André Fernandes. His debut recording with the Bock Ensemble, Pipe Tree, was recognised by jazz.pt among the outstanding Portuguese jazz releases of its period. He also received the 2019 Young Musicians Prize and the RTP/FJ revelation award in 2020.</p>
+          <p class="artist-source"><a href="https://igloorecords.be/en/artist/diogo-alexandre" target="_blank" rel="noopener noreferrer">Igloo Records</a> · <a href="https://portocellofestival.com/en/diogo-alexandre-eng/" target="_blank" rel="noopener noreferrer">Porto Cello Festival</a> · <a href="https://linktr.ee/diogoalexandrums" target="_blank" rel="noopener noreferrer">Artist profile</a></p>
+        </div>
+      </div>
+      <ul class="grid">
+          <li class="entry">
+            <a class="entry-link" href="#album-common-ispeity">
+              <div class="artwork"><img src="https://f4.bcbits.com/img/a2382661416_2.jpg" alt="" width="350" height="350" loading="eager" decoding="async"></div>
+              <span class="entry-title">Common Ipseity</span>
+              <span class="entry-subtitle">Manuel Hermia, Théo Zipper, Diogo Alexandre</span>
+              <time class="entry-date" datetime="2026-06-05">5 June 2026</time>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="artist-page" id="artist-joseph-nowell" aria-labelledby="artist-joseph-nowell-heading" data-title="Joseph Nowell">
+      <a class="back-link" href="#artists">← Back to artists</a>
+      <h1 class="section-heading artist-heading" id="artist-joseph-nowell-heading">Joseph Nowell</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://static.wixstatic.com/media/77ccb1_66a8eed569af4417981303ac6f3d61ee~mv2.jpg/v1/fill/w_1348,h_1982,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/77ccb1_66a8eed569af4417981303ac6f3d61ee~mv2.jpg" alt="Portrait of Joseph Nowell" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+          <figcaption class="artist-portrait-credit">Photo source: <a href="https://www.josephnowellmusic.com/" target="_blank" rel="noopener noreferrer">Artist website</a></figcaption>
+        </figure>
+        <div class="artist-bio">
+          <p>Joseph Nowell is a British-Italian pianist and composer based in Brussels, exploring the intersection of contemporary classical music, jazz and free improvisation. Born in England, he began playing piano at four and moved to Siena as a teenager. He holds a master’s degree in classical piano from the Conservatorio Rinaldo Franci in Siena and a master’s degree in jazz piano from the Royal Conservatoire of Antwerp.</p>
+          <p>His practice brings written music into dialogue with improvisation, both as a soloist and in collaborative projects. His recordings include Sketches (2022), with Manolo Cabras and Gaspard Sicx, and the solo piano album Themes and Variations (2024).</p>
+          <p class="artist-source"><a href="https://www.josephnowellmusic.com/bio" target="_blank" rel="noopener noreferrer">Artist website</a> · <a href="https://jazzinbelgium.be/en/bands/9835/joseph-nowell-solo" target="_blank" rel="noopener noreferrer">JazzInBelgium</a></p>
+        </div>
+      </div>
+      <!-- Add the new Thöz Records album card here once released. -->
+      <p class="artist-upcoming">Thöz Records release coming soon.</p>
+    </section>
+
     <!-- ALBUM PAGES: one dedicated hash address per release. -->
     <!-- Release: CTZ021 -->
     <section class="album-page" id="album-nine-and-half-short-songs-for-midi-keyboard" aria-labelledby="album-nine-and-half-short-songs-for-midi-keyboard-heading" data-title="Nine and half short songs for midi keyboard">
@@ -1123,7 +1230,7 @@ Adèle Viret, Aleph Quintet, Pierre-Antoine Savoyat ... Pianist Simon Groppe is 
         </div>
         <div class="album-details">
           <h1 id="album-nine-and-half-short-songs-for-midi-keyboard-heading" class="album-title">Nine and half short songs for midi keyboard</h1>
-          <p class="album-artist">Théo Zipper</p>
+          <p class="album-artist"><a href="#artist-theo-zipper">Théo Zipper</a></p>
           <p class="album-meta"><time datetime="2026-12-04">4 December 2026</time> · CTZ021</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1157,7 +1264,7 @@ Adèle Viret, Aleph Quintet, Pierre-Antoine Savoyat ... Pianist Simon Groppe is 
         </div>
         <div class="album-details">
           <h1 id="album-decorum-ii-heading" class="album-title">DECORUM II</h1>
-          <p class="album-artist">Brice Clausse, Théo Zipper &amp; Fred Becker</p>
+          <p class="album-artist"><a href="#artist-brice-clausse">Brice Clausse</a>, <a href="#artist-theo-zipper">Théo Zipper</a> &amp; <a href="#artist-fred-becker">Fred Becker</a></p>
           <p class="album-meta"><time datetime="2026-11-27">27 November 2026</time> · CTZ020</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1192,7 +1299,7 @@ Fred Becker - synths</p>
         </div>
         <div class="album-details">
           <h1 id="album-structures-heading" class="album-title">Structures</h1>
-          <p class="album-artist">Erik Vermeulen &amp; Simon Groppe</p>
+          <p class="album-artist"><a href="#artist-erik-vermeulen">Erik Vermeulen</a> &amp; <a href="#artist-simon-groppe">Simon Groppe</a></p>
           <p class="album-meta"><time datetime="2026-07-18">18 July 2026</time> · CTZ019</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1234,7 +1341,7 @@ Executive producer : Théo Zipper / Simon Groppe</p>
         </div>
         <div class="album-details">
           <h1 id="album-common-ispeity-heading" class="album-title">Common Ipseity</h1>
-          <p class="album-artist">Manuel Hermia, Théo Zipper, Diogo Alexandre</p>
+          <p class="album-artist"><a href="#artist-manuel-hermia">Manuel Hermia</a>, <a href="#artist-theo-zipper">Théo Zipper</a>, <a href="#artist-diogo-q-alexandre">Diogo Alexandre</a></p>
           <p class="album-meta"><time datetime="2026-06-05">5 June 2026</time> · CTZ018</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1291,7 +1398,7 @@ Executive producer : Manuel Hermia / Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-dernier-tour-de-piste-heading" class="album-title">Dernier tour de piste</h1>
-          <p class="album-artist">Aristide d&#x27;Agostino</p>
+          <p class="album-artist"><a href="#artist-aristide-dagostino">Aristide d&#x27;Agostino</a></p>
           <p class="album-meta"><time datetime="2026-05-08">8 May 2026</time> · CTZ017</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1339,7 +1446,7 @@ Théo Zipper - executive producer, sound design</p>
         </div>
         <div class="album-details">
           <h1 id="album-depuis-le-fil-heading" class="album-title">Depuis le fil</h1>
-          <p class="album-artist">OVA</p>
+          <p class="album-artist"><a href="#artist-ova">OVA</a></p>
           <p class="album-meta"><time datetime="2026-04-17">17 April 2026</time> · CTZ016</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1387,7 +1494,7 @@ Music composed and arranged by Enguerran Wimez, Matthis Lacroix &amp; Benoît Co
         </div>
         <div class="album-details">
           <h1 id="album-dancing-souls-heading" class="album-title">Dancing Souls</h1>
-          <p class="album-artist">Manuel Hermia &amp; Théo Zipper</p>
+          <p class="album-artist"><a href="#artist-manuel-hermia">Manuel Hermia</a> &amp; <a href="#artist-theo-zipper">Théo Zipper</a></p>
           <p class="album-meta"><time datetime="2025-12-19">19 December 2025</time> · CTZ015</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1429,7 +1536,7 @@ Executive producer : Manuel Hermia / Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-ritual-for-the-orphans-of-grace-heading" class="album-title">Ritual for the Orphans of Grace</h1>
-          <p class="album-artist">Théo Zipper</p>
+          <p class="album-artist"><a href="#artist-theo-zipper">Théo Zipper</a></p>
           <p class="album-meta"><time datetime="2025-11-21">21 November 2025</time> · CTZ014</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1474,7 +1581,7 @@ Executive producer : Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-decorum-heading" class="album-title">DECORUM</h1>
-          <p class="album-artist">Brice Clausse &amp; Théo Zipper</p>
+          <p class="album-artist"><a href="#artist-brice-clausse">Brice Clausse</a> &amp; <a href="#artist-theo-zipper">Théo Zipper</a></p>
           <p class="album-meta"><time datetime="2025-09-19">19 September 2025</time> · CTZ013</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1511,7 +1618,7 @@ Executive producer : Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-les-moutons-noirs-heading" class="album-title">Les Moutons Noirs</h1>
-          <p class="album-artist">Pierre-Antoine Savoyat &amp; Simon Groppe</p>
+          <p class="album-artist">Pierre-Antoine Savoyat &amp; <a href="#artist-simon-groppe">Simon Groppe</a></p>
           <p class="album-meta"><time datetime="2025-06-13">13 June 2025</time> · CTZ012</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1551,7 +1658,7 @@ Executive producer : Théo Zipper / Simon Groppe</p>
         </div>
         <div class="album-details">
           <h1 id="album-les-damn-s-les-parques-heading" class="album-title">Les Damnés | Les Parques</h1>
-          <p class="album-artist">Simon Groppe (feat. Manuel Hermia, Lynn Cassiers, Arnaud Edel, Théo Zipper, Diogo Alexandre)</p>
+          <p class="album-artist"><a href="#artist-simon-groppe">Simon Groppe</a> (feat. <a href="#artist-manuel-hermia">Manuel Hermia</a>, Lynn Cassiers, Arnaud Edel, <a href="#artist-theo-zipper">Théo Zipper</a>, <a href="#artist-diogo-q-alexandre">Diogo Alexandre</a>)</p>
           <p class="album-meta"><time datetime="2025-03-14">14 March 2025</time> · CTZ011</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1595,7 +1702,7 @@ Executive producer : Théo Zipper / Simon Groppe</p>
         </div>
         <div class="album-details">
           <h1 id="album-rivi-res-heading" class="album-title">Rivières</h1>
-          <p class="album-artist">Damien Brassart (feat. Jim Monneau, Diogo Alexandre)</p>
+          <p class="album-artist"><a href="#artist-damien-brassart">Damien Brassart</a> (feat. Jim Monneau, <a href="#artist-diogo-q-alexandre">Diogo Alexandre</a>)</p>
           <p class="album-meta"><time datetime="2025-02-21">21 February 2025</time> · CTZ010</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1640,7 +1747,7 @@ Executive Producer: Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-liturgies-heading" class="album-title">Liturgies</h1>
-          <p class="album-artist">Théo Zipper (feat. Aristide d&#x27;Agostino, Abel Jednak, Simon Groppe, Lucas Vanderputten)</p>
+          <p class="album-artist"><a href="#artist-theo-zipper">Théo Zipper</a> (feat. <a href="#artist-aristide-dagostino">Aristide d&#x27;Agostino</a>, Abel Jednak, <a href="#artist-simon-groppe">Simon Groppe</a>, Lucas Vanderputten)</p>
           <p class="album-meta"><time datetime="2024-12-13">13 December 2024</time> · CTZ008</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1683,7 +1790,7 @@ Executive producer : Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-roturi-re-acide-heading" class="album-title">Roturière Acide</h1>
-          <p class="album-artist">Théo Zipper</p>
+          <p class="album-artist"><a href="#artist-theo-zipper">Théo Zipper</a></p>
           <p class="album-meta"><time datetime="2024-12-13">13 December 2024</time> · CTZ009</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1720,7 +1827,7 @@ Executive producer : Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-live-at-r-sonuances-heading" class="album-title">Live at Résonuances</h1>
-          <p class="album-artist">Fred Raby &amp; Théo Zipper</p>
+          <p class="album-artist"><a href="#artist-fred-raby">Fred Raby</a> &amp; <a href="#artist-theo-zipper">Théo Zipper</a></p>
           <p class="album-meta"><time datetime="2024-09-20">20 September 2024</time> · CTZ007</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1758,7 +1865,7 @@ Executive producer : Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-farmers-heading" class="album-title">Farmers</h1>
-          <p class="album-artist">Simon Groppe (feat. Manolo Cabras, Marek Patrman)</p>
+          <p class="album-artist"><a href="#artist-simon-groppe">Simon Groppe</a> (feat. Manolo Cabras, Marek Patrman)</p>
           <p class="album-meta"><time datetime="2024-06-14">14 June 2024</time> · CTZ006</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1797,7 +1904,7 @@ Executive producer : Théo Zipper / Simon Groppe</p>
         </div>
         <div class="album-details">
           <h1 id="album-live-at-walter-heading" class="album-title">Live at Walter</h1>
-          <p class="album-artist">Simon Groppe</p>
+          <p class="album-artist"><a href="#artist-simon-groppe">Simon Groppe</a></p>
           <p class="album-meta"><time datetime="2024-04-11">11 April 2024</time> · CTZ005</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1835,7 +1942,7 @@ Executive producer : Théo Zipper / Simon Groppe</p>
         </div>
         <div class="album-details">
           <h1 id="album-live-at-the-music-village-heading" class="album-title">Live at The Music Village</h1>
-          <p class="album-artist">Théo Zipper &amp; Sauvage</p>
+          <p class="album-artist"><a href="#artist-theo-zipper">Théo Zipper</a> &amp; Sauvage</p>
           <p class="album-meta"><time datetime="2024-03-14">14 March 2024</time> · CTZ004</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1876,7 +1983,7 @@ Executive producer : Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-momente-heading" class="album-title">Momente</h1>
-          <p class="album-artist">Simon Groppe</p>
+          <p class="album-artist"><a href="#artist-simon-groppe">Simon Groppe</a></p>
           <p class="album-meta"><time datetime="2024-01-19">19 January 2024</time> · CTZ003</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1927,7 +2034,7 @@ Acceptance</p>
         </div>
         <div class="album-details">
           <h1 id="album-live-at-jazz-station-heading" class="album-title">Live at Jazz Station</h1>
-          <p class="album-artist">Théo Zipper &amp; Sauvage</p>
+          <p class="album-artist"><a href="#artist-theo-zipper">Théo Zipper</a> &amp; Sauvage</p>
           <p class="album-meta"><time datetime="2023-11-17">17 November 2023</time> · CTZ002</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -1977,7 +2084,7 @@ Executive producer : Théo Zipper</p>
         </div>
         <div class="album-details">
           <h1 id="album-promenade-solitaire-heading" class="album-title">Promenade Solitaire</h1>
-          <p class="album-artist">Théo Zipper</p>
+          <p class="album-artist"><a href="#artist-theo-zipper">Théo Zipper</a></p>
           <p class="album-meta"><time datetime="2023-09-22">22 September 2023</time> · CTZ001</p>
           <div class="album-block album-listen">
             <h2>Listen</h2>
@@ -2010,10 +2117,10 @@ Executive Producer: Théo Zipper</p>
        If JavaScript is unavailable, the sections remain readable as anchors. */
     /* Homepage: a real extruded mesh, traced from the supplied vector contours.
        No external 3D library, video, audio or image file is required. */
-    function createHomeAnimation() {
-      const button = document.getElementById("home-logo");
-      const canvas = document.getElementById("home-canvas");
-      const fallback = document.getElementById("home-fallback");
+    function createLogoAnimation(prefix) {
+      const button = document.getElementById(prefix + "-logo");
+      const canvas = document.getElementById(prefix + "-canvas");
+      const fallback = document.getElementById(prefix + "-fallback");
       if (!button || !canvas || !fallback) return { setActive() {} };
       const ctx = canvas.getContext("2d", { alpha: true });
       if (!ctx) return { setActive() {} };
@@ -2179,7 +2286,8 @@ Executive Producer: Théo Zipper</p>
       };
     }
 
-    const homeAnimation = createHomeAnimation();
+    const homeAnimation = createLogoAnimation("home");
+    const infoAnimation = createLogoAnimation("info");
     const pageSections = Array.from(document.querySelectorAll("main > section"));
     const navLinks = document.querySelectorAll(".navigation [data-page]");
     const podcastFrames = document.querySelectorAll("#podcast iframe");
@@ -2197,6 +2305,7 @@ Executive Producer: Théo Zipper</p>
       const isHome = current.id === "home";
       document.body.classList.toggle("home-view", isHome);
       homeAnimation.setActive(isHome);
+      infoAnimation.setActive(current.id === "info");
       const brand = document.querySelector(".brand");
       if (isHome) brand.setAttribute("aria-current", "page");
       else brand.removeAttribute("aria-current");
