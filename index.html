@@ -8,7 +8,7 @@
   <title>Thöz Records</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     /* ---------- Visual identity: edit these variables first ---------- */
     :root {
@@ -18,7 +18,7 @@
       --line: #71000d;
       --accent: #ff202f;
       --display-font: Futura, "Century Gothic", "Trebuchet MS", Arial, sans-serif;
-      --font: "Special Elite", "Courier New", Courier, monospace;
+      --font: "Saira Semi Condensed", "Helvetica Neue", Arial, sans-serif;
       --max-width: 1240px;
       --gutter: clamp(18px, 4vw, 58px);
       --gap: clamp(14px, 2.4vw, 30px);
@@ -32,7 +32,7 @@
       color: var(--ink);
       font-family: var(--font);
       font-size: 15px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     a { color: inherit; }
     a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
@@ -431,6 +431,57 @@
     @media (prefers-reduced-motion: reduce) {
       body.home-view::before, body.home-view::after { animation: none; }
     }
+
+    /* ---------- V8: cinematic sans-serif typography and artist profiles ---------- */
+    .navigation a { font-weight: 500; letter-spacing: .045em; }
+    .entry-title, .album-title, .artist-heading { text-transform: uppercase; }
+    .entry-title { letter-spacing: .025em; }
+    .album-title { letter-spacing: .015em; }
+    .artist-heading {
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 600;
+      letter-spacing: .025em;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      margin-bottom: 20px;
+    }
+    .artist-profile {
+      display: grid;
+      grid-template-columns: minmax(0, 265px) minmax(0, 650px);
+      align-items: start;
+      gap: clamp(22px, 4vw, 48px);
+      margin-bottom: clamp(28px, 5vw, 56px);
+    }
+    .artist-profile--text-only { grid-template-columns: minmax(0, 650px); }
+    .artist-portrait { margin: 0; min-width: 0; max-width: 265px; }
+    .artist-portrait-image { overflow: hidden; background: var(--ink); isolation: isolate; }
+    .artist-portrait img {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.12);
+      mix-blend-mode: multiply;
+    }
+    .artist-bio { min-width: 0; }
+    .artist-bio p {
+      font-size: 15px;
+      line-height: 1.65;
+      margin: 0 0 1em;
+      overflow-wrap: anywhere;
+    }
+    .artist-bio .artist-source {
+      font-size: 12px;
+      margin: 14px 0 0;
+      line-height: 1.45;
+    }
+    .artist-source a, .artist-portrait-credit a { text-underline-offset: 3px; }
+    .artist-portrait-credit { margin-top: 6px; font-size: 11px; line-height: 1.35; }
+    @media (max-width: 600px) {
+      .artist-profile { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .artist-portrait { max-width: min(265px, 100%); }
+      .artist-heading { margin-bottom: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -684,7 +735,7 @@
     <section id="info" aria-labelledby="info-heading">
       <h1 class="section-heading" id="info-heading">Info</h1>
       <div class="info-copy">
-        <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe, Thöz Records is a Brussels-based non-profit association.</p>
+        <p>Founded in 2023 by two musicians, composers and improvisers, Théo Zipper and Simon Groppe, Thöz Records is a Brussels-based, DIY, non-profit association.</p>
         <p>Operating as a structure for mutual support, artistic exchange and resistance, the label advocates collective action and solidarity to bring avant-garde, experimental and off-center music to light and give it greater visibility.</p>
       </div>
       <div class="info-links">
@@ -699,6 +750,15 @@
     <section class="artist-page" id="artist-theo-zipper" aria-labelledby="artist-theo-zipper-heading" data-title="Théo Zipper">
       <a class="back-link" href="#artists">← Back to artists</a>
       <h1 class="section-heading artist-heading" id="artist-theo-zipper-heading">Théo Zipper</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://f4.bcbits.com/img/0049310404_10.jpg" alt="Portrait of Théo Zipper" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+        </figure>
+        <div class="artist-bio">
+          <p>musician, bassist, guitarist and composer, théo zipper is a multifaceted artist, known for his creativity and commitment to avant-garde and improvised music. he&#x27;s co-founder of the independant label collectif thöz, and the bass player of the critically acclaimed band aleph quintet. he also collaborated with fabrizio cassol, dudù kouaté, manuel hermia, aquiles navarro &amp; wajdi riahi, among others.</p>
+          <p class="artist-source"><a href="https://theozipper.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp</a></p>
+        </div>
+      </div>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-nine-and-half-short-songs-for-midi-keyboard">
@@ -802,6 +862,16 @@
     <section class="artist-page" id="artist-simon-groppe" aria-labelledby="artist-simon-groppe-heading" data-title="Simon Groppe">
       <a class="back-link" href="#artists">← Back to artists</a>
       <h1 class="section-heading artist-heading" id="artist-simon-groppe-heading">Simon Groppe</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://f4.bcbits.com/img/0041719902_10.jpg" alt="Portrait of Simon Groppe" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+        </figure>
+        <div class="artist-bio">
+          <p>Partner of Fabrizio Cassol, Aka Moon,<br>
+Adèle Viret, Aleph Quintet, Pierre-Antoine Savoyat ... Pianist Simon Groppe is digging his way into the world of improvisation threw a bunch of styles and artists, with a RESEARCH state of mind.</p>
+          <p class="artist-source"><a href="https://simongroppe.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp</a></p>
+        </div>
+      </div>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-structures">
@@ -857,6 +927,15 @@
     <section class="artist-page" id="artist-manuel-hermia" aria-labelledby="artist-manuel-hermia-heading" data-title="Manuel Hermia">
       <a class="back-link" href="#artists">← Back to artists</a>
       <h1 class="section-heading artist-heading" id="artist-manuel-hermia-heading">Manuel Hermia</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://f4.bcbits.com/img/0013167641_10.jpg" alt="Portrait of Manuel Hermia" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+        </figure>
+        <div class="artist-bio">
+          <p>Improviser, composer and explorer of music from around the world, Manuel Hermia simultaneously expresses his discourse as a saxophonist and his love for bansuri. the flute from North-India. His usual approach goes from modern jazz to free jazz. Besides, he has extended his knowledge of Indian and Arab music including ragas and maqams in a global thinking of music</p>
+          <p class="artist-source"><a href="https://manuelhermia.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp</a></p>
+        </div>
+      </div>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-common-ispeity">
@@ -880,6 +959,15 @@
     <section class="artist-page" id="artist-damien-brassart" aria-labelledby="artist-damien-brassart-heading" data-title="Damien Brassart">
       <a class="back-link" href="#artists">← Back to artists</a>
       <h1 class="section-heading artist-heading" id="artist-damien-brassart-heading">Damien Brassart</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://f4.bcbits.com/img/0041898319_10.jpg" alt="Portrait of Damien Brassart" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+        </figure>
+        <div class="artist-bio">
+          <p>Belgian saxophonist Damien Brassart explores improvisation as a space for sonic storytelling. Deeply connected to dance,  theatre  and visual arts, he shapes a sensitive musical language where exploration, interaction and the poetic power of sound hold a central place.</p>
+          <p class="artist-source"><a href="https://damienbrassart.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp</a></p>
+        </div>
+      </div>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-rivi-res">
@@ -895,6 +983,15 @@
     <section class="artist-page" id="artist-ova" aria-labelledby="artist-ova-heading" data-title="OVA">
       <a class="back-link" href="#artists">← Back to artists</a>
       <h1 class="section-heading artist-heading" id="artist-ova-heading">OVA</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://f4.bcbits.com/img/0044281738_10.jpg" alt="Portrait of OVA" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+        </figure>
+        <div class="artist-bio">
+          <p>OVA delivers visceral music that calls for full, embodied listening, where vibrations, melodies, and pulses intertwine. The rhythm breathes, stretches time, and blurs the beat until silence itself feels suspended. Bass and guitar converse sustaining a controlled tension. First formed in 2013, the project re-emerges a decade later, true to its original impulse. Enguerran Wimez and Benoît Courribet now unveil these pieces in their completed form, preserving their raw spontaneity. Between slow expanses, dissonance, and noise-rooted echoes, the album shapes a singular voice. A deeply inhabited work.</p>
+          <p class="artist-source"><a href="https://o-v-a.bandcamp.com/album/depuis-le-fil" target="_blank" rel="noopener noreferrer">Bandcamp — project description</a></p>
+        </div>
+      </div>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-depuis-le-fil">
@@ -910,6 +1007,16 @@
     <section class="artist-page" id="artist-aristide-dagostino" aria-labelledby="artist-aristide-dagostino-heading" data-title="Aristide d&#x27;Agostino">
       <a class="back-link" href="#artists">← Back to artists</a>
       <h1 class="section-heading artist-heading" id="artist-aristide-dagostino-heading">Aristide d&#x27;Agostino</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://f4.bcbits.com/img/0035641737_10.jpg" alt="Portrait of Aristide d&#x27;Agostino" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+        </figure>
+        <div class="artist-bio">
+          <p>A homegrown trumpeter with a sharp tongue! Navigating between purebred jazz and the kind that is starting to smell bad ... Playing with clichés while mischievously subverting them. Making his own records under the name Sauc&#x27;Records, out of his love of dry sausage and the good things in life! A musician of flesh and blood!</p>
+          <!-- Original French bio: Trompettiste de terroir à la bouche bien pendu ! Naviguant entre le jazz &quot;pur-sang&quot; et celui qui commence à sentir  mauvais ... S&#x27;amusant des clichés tout en les détournant avec malice. Faisant lui-même ses propres disques sous le nom de Sauc&#x27;Records pour son amour du saucisson et des bonnes choses ! Un musicien tout en chair ! -->
+          <p class="artist-source"><a href="https://aristidedagostino.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp — translated from French</a></p>
+        </div>
+      </div>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-dernier-tour-de-piste">
@@ -925,6 +1032,13 @@
     <section class="artist-page" id="artist-fred-raby" aria-labelledby="artist-fred-raby-heading" data-title="Fred Raby">
       <a class="back-link" href="#artists">← Back to artists</a>
       <h1 class="section-heading artist-heading" id="artist-fred-raby-heading">Fred Raby</h1>
+      <div class="artist-profile artist-profile--text-only">
+        <!-- Fred Raby: add an approved portrait here when supplied. -->
+        <div class="artist-bio">
+          <p>Fred Raby is a drummer, sound engineer and sound and lighting designer. His practice brings together acoustic percussion, modular synthesis, electronics and experimental work for the performing arts. With Théo Zipper, he performed an entirely improvised set at the RésoNuances festival in 2024, subsequently released on Thöz Records.</p>
+          <p class="artist-source"><a href="https://www.passageprod.com/nos-spectacles-en-production/naviguer-sur-les-ruines-de-l-ancien-monde-uriel-barth%C3%A9l%C3%A9mi/" target="_blank" rel="noopener noreferrer">Passage Production</a> · <a href="https://culturecnous.vosges.fr/festival-resonuances-2024-une-nouvelle-formule-inedite/" target="_blank" rel="noopener noreferrer">RésoNuances</a></p>
+        </div>
+      </div>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-live-at-r-sonuances">
@@ -940,6 +1054,16 @@
     <section class="artist-page" id="artist-brice-clausse" aria-labelledby="artist-brice-clausse-heading" data-title="Brice Clausse">
       <a class="back-link" href="#artists">← Back to artists</a>
       <h1 class="section-heading artist-heading" id="artist-brice-clausse-heading">Brice Clausse</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://syos.co/cdn/shop/articles/brice-clausse-986163.jpg?v=1675445689&amp;width=600" alt="Portrait of Brice Clausse" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+          <figcaption class="artist-portrait-credit">Photo source: <a href="https://syos.co/en/blogs/our-artists/brice-clausse" target="_blank" rel="noopener noreferrer">Syos</a></figcaption>
+        </figure>
+        <div class="artist-bio">
+          <p>Brice Clausse is a saxophonist based in Brussels. After studying in Grasse and discovering the funk and soul scenes in Toulouse, he moved to Belgium, where he explored a range of styles through Selva Style, K’hawah Jazz Band and collaborations with YellowStraps and Le Motel. He developed his interest in electronic processing and sound effects through the trio ATHERIS. His work connects improvisation, jazz and electronic music across alto and tenor saxophone.</p>
+          <p class="artist-source"><a href="https://syos.co/en/blogs/our-artists/brice-clausse" target="_blank" rel="noopener noreferrer">Syos artist profile</a></p>
+        </div>
+      </div>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-decorum-ii">
@@ -963,6 +1087,16 @@
     <section class="artist-page" id="artist-fred-becker" aria-labelledby="artist-fred-becker-heading" data-title="Fred Becker">
       <a class="back-link" href="#artists">← Back to artists</a>
       <h1 class="section-heading artist-heading" id="artist-fred-becker-heading">Fred Becker</h1>
+      <div class="artist-profile">
+        <figure class="artist-portrait">
+          <div class="artist-portrait-image"><img src="https://www.mognomusic.com/IMAGES/images200_180/frederic_becker.jpg" alt="Portrait of Fred Becker" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.artist-portrait').hidden=true;this.closest('.artist-profile').classList.add('artist-profile--text-only');"></div>
+          <figcaption class="artist-portrait-credit">Photo source: <a href="https://www.mognomusic.com/english/bios/frederic_becker.html" target="_blank" rel="noopener noreferrer">Mogno Music</a></figcaption>
+        </figure>
+        <div class="artist-bio">
+          <p>Fred Becker is a Belgian multi-instrumentalist whose practice encompasses saxophone, clarinet, transverse flute and bansuri. He studied at the Royal Conservatory in Brussels with Jeroen Van Herzeele and John Ruocco, graduating in 1999. He has worked across jazz, improvised music, funk and experimental sound, including projects with The Peas Project, Karim Gharbi, Yôkaï and Afrikän Protoköl.</p>
+          <p class="artist-source"><a href="https://www.mognomusic.com/english/bios/frederic_becker.html" target="_blank" rel="noopener noreferrer">Mogno Music</a> · <a href="https://www.idlm.be/fr/profils/8075-fred-becker" target="_blank" rel="noopener noreferrer">IDLM</a></p>
+        </div>
+      </div>
       <ul class="grid">
           <li class="entry">
             <a class="entry-link" href="#album-decorum-ii">
