@@ -8,7 +8,7 @@
   <title>Thöz Records</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&amp;display=swap" rel="stylesheet">
   <style>
     /* ---------- Visual identity: edit these variables first ---------- */
     :root {
@@ -18,7 +18,7 @@
       --line: #71000d;
       --accent: #ff202f;
       --display-font: Futura, "Century Gothic", "Trebuchet MS", Arial, sans-serif;
-      --font: "Saira Semi Condensed", "Helvetica Neue", Arial, sans-serif;
+      --font: "Belleza", "Helvetica Neue", Arial, sans-serif;
       --max-width: 1240px;
       --gutter: clamp(18px, 4vw, 58px);
       --gap: clamp(14px, 2.4vw, 30px);
@@ -284,7 +284,17 @@
     .album-original { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
     .album-original p { margin: 0 0 1.15em; line-height: 1.6; }
     .album-original p:last-child { margin-bottom: 0; }
-    .album-original .album-credit-group { line-height: 1.5; }
+    .album-original .album-credit-group { line-height: 1.5; text-align: left; }
+    /* V14: justify prose, but do not stretch individual credit lines or UI labels. */
+    .info-copy p,
+    .podcast-copy p,
+    .artist-bio p,
+    .album-buy p,
+    .album-original p:not(.album-credit-group),
+    .press-quote {
+      text-align: justify;
+      text-align-last: start;
+    }
     .press-quote { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
     .press-list .press-source { font-weight: 400; color: var(--muted); font-size: 13px; }
     /* ---------- V4: oversized type-only artist index and compact players ---------- */
@@ -1257,9 +1267,8 @@
           <div class="album-block">
             <h2>About / credits</h2>
             <div class="album-original">
-              <p>&quot;Here is a short programme of openly naïve songs: little pieces composed here and there over the years, then left aside never quite finding home. Using a MIDI keyboard is a way of reconnecting with my childhood loneliness, when I used to compose on a cracked version of Guitar Pro 3 in my bedroom. The coldness of the sound and the machine’s lack of intention have, paradoxically, always been fuel to my imagination, while also a deep source of frustration.</p>
-              <p>Driven as much by nostalgia as by aesthetic interest, this is also a tribute to amateur practice, by which I mean: making art for your own pleasure and intimacy, without having to make a living out of it, something I have the greatest respect and admiration for.&quot; - TZ</p>
-              <p class="album-credit-group">Composed, programmed and mixed by Théo Zipper</p>
+              <p>&quot;Here is a short programme of openly naïve songs: little pieces composed here and there over the years, then left aside never quite finding home. Using a MIDI keyboard is a way of reconnecting with my childhood loneliness, when I used to compose on a cracked version of Guitar Pro 3 in my bedroom. The coldness of the sound and the machine’s lack of intention have, paradoxically, always been fuel to my imagination, while also a deep source of frustration. Driven as much by nostalgia as by aesthetic interest, this is also a tribute to amateur practice, by which I mean: making art for your own pleasure and intimacy, without having to make a living out of it, something I have the greatest respect and admiration for.&quot; - TZ</p>
+              <p class="album-credit-group">Théo Zipper: composition, programming and mixing</p>
               <p class="album-credit-group">CTZ021</p>
             </div>
           </div>
@@ -1291,10 +1300,10 @@
           <div class="album-block">
             <h2>Credits</h2>
             <div class="album-original">
-              <p class="album-credit-group">Brice Clausse - saxophone, effects, octatrack<br>
-Théo Zipper - electric guitar, objects, electronics<br>
-Fred Becker - synths</p>
-              <p class="album-credit-group">Mixing &amp; Mastering by Théo Zipper</p>
+              <p class="album-credit-group">Brice Clausse: saxophone, effects, octatrack<br>
+Théo Zipper: electric guitar, objects, electronics<br>
+Fred Becker: synths</p>
+              <p class="album-credit-group">Théo Zipper: mixing &amp; mastering</p>
               <p class="album-credit-group">CTZ020</p>
             </div>
           </div>
@@ -1332,11 +1341,11 @@ Fred Becker - synths</p>
               <p>The music develops through the interaction of the two pianists: rhythm, density, silence, register, timbre and harmonic tension become compositional elements in the moment.</p>
               <p>What makes Structures compelling is the encounter between two distinct musical personalities. Vermeulen brings decades of experience in jazz, contemporary music and spontaneous creation; Groppe brings the perspective of a younger generation of Brussels musicians working across multiple musical traditions.</p>
               <p>The album does not attempt to merge these approaches into a single style. Instead, it captures what happens when two highly individual musicians listen closely and respond without a predetermined outcome.</p>
-              <p class="album-credit-group">Erik Vermeulen, Simon Groppe - piano</p>
-              <p class="album-credit-group">Benoit Courribet - recording, mixing &amp; mastering<br>
-Photography : Simon Groppe</p>
+              <p class="album-credit-group">Erik Vermeulen, Simon Groppe: piano</p>
+              <p class="album-credit-group">Benoît Courribet: recording, mixing &amp; mastering<br>
+Simon Groppe: photography</p>
               <p class="album-credit-group">(c) SABAM 2026<br>
-Executive producer : Théo Zipper / Simon Groppe</p>
+Théo Zipper, Simon Groppe: executive producer</p>
               <p class="album-credit-group">CTZ019</p>
             </div>
           </div>
@@ -1370,17 +1379,17 @@ Executive producer : Théo Zipper / Simon Groppe</p>
             <div class="album-original">
               <p>A first-time collision between Manuel Hermia, a leading voice in Belgian jazz, French bassist Théo Zipper and Portuguese drummer Diogo Alexandre, two strong voices of the emerging scene. Together, they explore a free-form approach grounded in deep listening, giving rise to spontaneous compositions where sound unfolds in the moment. The trio’s sonic language blends raw rock energy, noise textures, free jazz freedom, and a deeply poetic sensibility, shaping a distinctive and deeply personal musical language.</p>
               <p>This recording documents the very first encounter of the trio, captured live in the atypical setting of an African restaurant in Brussels, twisted into an underground club on its closing day.</p>
-              <p class="album-credit-group">Manuel Hermia - saxophones, flutes<br>
-Théo Zipper - electric bass<br>
-Diogo Alexandre - drums</p>
-              <p class="album-credit-group">Augustin Pitrebois - recording<br>
-Benoît Courribet - mixing, mastering<br>
-Corbi - design<br>
-Luis Pôlet - painting</p>
+              <p class="album-credit-group">Manuel Hermia: saxophones, flutes<br>
+Théo Zipper: electric bass<br>
+Diogo Alexandre: drums</p>
+              <p class="album-credit-group">Augustin Pitrebois: recording<br>
+Benoît Courribet: mixing, mastering<br>
+Corbi: design<br>
+Luis Pôlet: painting</p>
               <p class="album-credit-group">Recorded live at l&#x27;Horloge du Sud, Brussels</p>
               <p>This album is a co-release between historical label Igloo Records and young-blood vanguard Collectif Thöz.</p>
               <p class="album-credit-group">(c) SABAM 2025<br>
-Executive producer : Manuel Hermia / Théo Zipper</p>
+Manuel Hermia, Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ018</p>
             </div>
           </div>
@@ -1427,10 +1436,11 @@ Executive producer : Manuel Hermia / Théo Zipper</p>
             <div class="album-original">
               <p>Jazz cat by night, poet by morning, adventurer by afternoon—this is just one of many ways to introduce French trumpeter, songwriter, and singer Aristide d’Agostino. After numerous musical journeys alongside composer Chassol (“Chou”), the avant-garde quintet Go to the Dogs (Jazz Migration 2020), and the trio Dippin&#x27; Organ, Aristide now unveils his most personal project to date: a debut solo album, ironically titled “Dernier tour de piste” (“Final Round”).</p>
               <p>Blending Dadaist songs, free improvisation, acid soundscapes, and a childlike sense of joy, these nine tracks weave together the fates of a deserter soldier, a trumpeter on the edge of a nervous breakdown and a delightfully insatiable lover.</p>
-              <p class="album-credit-group">Aristide d&#x27;Agostino - trumpet, flugelhorn, voice, keys, lyrics &amp; composition</p>
-              <p class="album-credit-group">Benoit Courribet - recording, mixing, mastering<br>
-Clément Szczuczynski, Aristide d&#x27;Agostino - cover artwork, photography &amp; printing, based on an Marine Ferrero&#x27;s original idea<br>
-Théo Zipper - executive producer, sound design</p>
+              <p class="album-credit-group">Aristide d&#x27;Agostino: trumpet, flugelhorn, voice, keys, lyrics &amp; composition</p>
+              <p class="album-credit-group">Benoît Courribet: recording, mixing, mastering<br>
+Clément Szczuczynski, Aristide d&#x27;Agostino: cover artwork, photography &amp; printing<br>
+Marine Ferrero: original idea for the cover artwork<br>
+Théo Zipper: executive producer, sound design</p>
               <p class="album-credit-group">Recorded at La Fonderie, Le Mans (France) in January 2025</p>
               <p>“I would like to warmly thank my parents, my daughter, my wife, my uncle Benoît, my grandmother, my friends, Emmanuel André and Théo Zipper. This record is lovingly dedicated to my grandfather.” - Aristide</p>
               <p class="album-credit-group">CTZ017</p>
@@ -1475,11 +1485,11 @@ Théo Zipper - executive producer, sound design</p>
             <div class="album-original">
               <p>OVA delivers visceral music that calls for full, embodied listening, where vibrations, melodies, and pulses intertwine. The rhythm breathes, stretches time, and blurs the beat until silence itself feels suspended. Bass and guitar converse sustaining a controlled tension. First formed in 2013, the project re-emerges a decade later, true to its original impulse. Enguerran Wimez and Benoît Courribet now unveil these pieces in their completed form, preserving their raw spontaneity.</p>
               <p>Between slow expanses, dissonance, and noise-rooted echoes, the album shapes a singular voice. A deeply inhabited work.</p>
-              <p class="album-credit-group">Enguerran Wimez - guitare<br>
-Benoît Courribet - basse</p>
-              <p class="album-credit-group">Adeline Charneau - Artwork cover<br>
+              <p class="album-credit-group">Enguerran Wimez: guitare<br>
+Benoît Courribet: basse</p>
+              <p class="album-credit-group">Adeline Charneau: artwork cover<br>
 Recorded in La Ferrière, France in March 2024<br>
-Music composed and arranged by Enguerran Wimez, Matthis Lacroix &amp; Benoît Courribet</p>
+Enguerran Wimez, Matthis Lacroix &amp; Benoît Courribet: composition and arrangement</p>
               <p class="album-credit-group">CTZ016<br>
 (c) SACEM 2026</p>
             </div>
@@ -1524,14 +1534,14 @@ Music composed and arranged by Enguerran Wimez, Matthis Lacroix &amp; Benoît Co
               <p>Historical label Igloo Records and young-blood vanguard Collectif Thöz joins forces to release this singular musical document.</p>
               <p>A meeting between two strong voices from the European scene: Belgian saxophonist Manuel Hermia, a key figure in jazz and improvised music, and French bassist-guitarist Théo Zipper, co-founder of the Collectif Thöz.</p>
               <p>This live recording at the Jazz Station captures a fully improvised exchange, a dive into raw free jazz, where the music fractures and reforms through tension and shared listening.</p>
-              <p class="album-credit-group">Manuel Hermia - saxophones, flutes<br>
-Théo Zipper - electric bass, objects, electronics</p>
-              <p class="album-credit-group">Benoit Courribet - recording, mixing and mastering<br>
+              <p class="album-credit-group">Manuel Hermia: saxophones, flutes<br>
+Théo Zipper: electric bass, objects, electronics</p>
+              <p class="album-credit-group">Benoît Courribet: recording, mixing and mastering<br>
 Recorded live at Jazz Station (29th May 2025)<br>
-Jeff Zipper - painting<br>
-Corbi - graphism</p>
+Jeff Zipper: painting<br>
+Corbi: graphism</p>
               <p class="album-credit-group">(c) SABAM 2025 Manuel Hermia / Théo Zipper<br>
-Executive producer : Manuel Hermia / Théo Zipper</p>
+Manuel Hermia, Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ015</p>
             </div>
           </div>
@@ -1573,11 +1583,11 @@ Profanation<br>
 Communion</p>
               <p>« As a committed atheist and rational thinker, I remain (perhaps paradoxically) drawn to the world of mystical rituals. From North African Gnawa ceremonies to Pakistani Qawwali, Haitian Vodou, these spiritual practices have long fed my imagination, both as an artist and as a human being. In recent years, I turned my attention to the fragmented remains of Europe’s own mystical and esoterical heritage: witchcraft, druidic rites, demonology, occultism, and eventually even Satanism.</p>
               <p>Throughout the ages, the humankind looked up for transcendence. Many of these beliefs and traditions started as cults, but often became acts of rebellion, responses to the grip of the religious and state authority. The heart of this work is inspired by the symbolic charge behind these figures, their countercultural energy. They speak of free will as light against the shadows of society’s dogmas, and a refusal to submit to fear and control. » - TZ</p>
-              <p class="album-credit-group">Théo Zipper - electronics, guitar, bass, keys, mix &amp; mastering</p>
+              <p class="album-credit-group">Théo Zipper: electronics, guitar, bass, keys, mix &amp; mastering</p>
               <p>All improvised guitar parts were recorded live in concert at Haekem Theater in Brussels on 25th January 2025. Additional materials were added at the artist&#x27;s studio. This album also contains samples from collaborators Aristide d&#x27;Agostino (trumpet) and Lucas Vanderputten (drums).</p>
               <p class="album-credit-group">CTZ014<br>
 (c) SABAM Théo Zipper<br>
-Executive producer : Théo Zipper</p>
+Théo Zipper: executive producer</p>
             </div>
           </div>
           <p class="album-source">All rights reserved. Release details: <a href="https://theozipper.bandcamp.com/album/ritual-for-the-orphans-of-grace?label=1517437216&amp;tab=music" target="_blank" rel="noopener noreferrer">Bandcamp</a>.</p>
@@ -1610,10 +1620,10 @@ Executive producer : Théo Zipper</p>
             <div class="album-original">
               <p>For years, Brice Clausse and Théo Zipper have ventured into the world of electronics, learning by doing and accidentally destroying gear in the process. They played in countless bands and performed in some of the grittiest corners of the Brussels underground scene: squats, illegal bars, and free parties that didn’t start until 2 a.m. Today, they are reunited around their first ambient project: DECORUM.</p>
               <p>Clausse’s mastery of electronic devices on the saxophone and Zipper’s visionary approach to sound manipulation result in a unique blend of organic and electronic textures. This release is more than just a product of years of working together, it’s a sonic milestone that encapsulates the rare creative synergy between Clausse and Zipper, a partnership that has only grown stronger over time and continues to push musical boundaries.</p>
-              <p class="album-credit-group">Brice Clausse - Saxophone, octatrack, electronics<br>
-Théo Zipper - Synths, electronics, mix, mastering</p>
+              <p class="album-credit-group">Brice Clausse: saxophone, octatrack, electronics<br>
+Théo Zipper: synths, electronics, mix, mastering</p>
               <p class="album-credit-group">(c) SABAM 2025 Brice Clausse / Théo Zipper<br>
-Executive producer : Théo Zipper</p>
+Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ013</p>
             </div>
           </div>
@@ -1647,13 +1657,13 @@ Executive producer : Théo Zipper</p>
             <div class="album-original">
               <p>Longtime collaborators Pierre-Antoine Savoyat and Simon Groppe have explored many musical worlds together, from intimate duos to large orchestral ensembles. Their latest project marks a return to the roots: a face-to-face duo, without a safety net, in a spirit of improvisation and complete freedom.</p>
               <p>In this stripped-down album, the two musicians weave a dialogue rich with diverse influences, ranging from contemporary music to jazz tradition. Olivier Messiaen, Max Roach, Axel Dörner, John Cage, Erik Satie, Duke Ellington, and Pierre Boulez all haunt the sonic space of this encounter, where rigor and spontaneity combine with rare intensity.</p>
-              <p class="album-credit-group">Pierre-Antoine Savoyat - Trumpet, percussions, voice &amp; objects<br>
-Simon Groppe - Piano, percussions, voice &amp; objects<br>
-Augustin Pitrebois - Recording at Brasserie Illegal<br>
-Benoit Courribet - Mastering<br>
-Théo Zipper - Mixing</p>
+              <p class="album-credit-group">Pierre-Antoine Savoyat: trumpet, percussions, voice &amp; objects<br>
+Simon Groppe: piano, percussions, voice &amp; objects<br>
+Augustin Pitrebois: recording at Brasserie Illegal<br>
+Benoît Courribet: mastering<br>
+Théo Zipper: mixing</p>
               <p class="album-credit-group">(c) SABAM 2025 Simon Groppe / Pierre-Antoine Savoyat<br>
-Executive producer : Théo Zipper / Simon Groppe</p>
+Théo Zipper, Simon Groppe: executive producer</p>
               <p class="album-credit-group">CTZ012</p>
             </div>
           </div>
@@ -1686,17 +1696,17 @@ Executive producer : Théo Zipper / Simon Groppe</p>
             <h2>About / credits</h2>
             <div class="album-original">
               <p>French pianist and visionary Simon Groppe present his new double project featuring his most trusted musicians circle. Two deep and powerful suites at the polar opposite. As well as the music, the album download includes a 6-page booklet containing the composer&#x27;s analysis of the work, original illustrations for each music piece and behind-the-scenes photos of the recording.</p>
-              <p class="album-credit-group">Simon Groppe - Direction, piano &amp; keys<br>
-Manuel Hermia - Saxophones, clarinet, flute, bansuri<br>
-Arnaud Edel - Guitar<br>
-Diogo Alexandre - Drums<br>
-Théo Zipper - Bass &amp; electronics<br>
-Lynn Cassiers - Vocals</p>
-              <p class="album-credit-group">Pascal Snoeck - Recording Les Damnés (Studio Pyramide)<br>
-Augustin Pitrebois - Recording Les Parques (Brasserie Illegal)<br>
-Benoit Courribet - Mastering</p>
+              <p class="album-credit-group">Simon Groppe: direction, piano &amp; keys<br>
+Manuel Hermia: saxophones, clarinet, flute, bansuri<br>
+Arnaud Edel: guitar<br>
+Diogo Alexandre: drums<br>
+Théo Zipper: bass &amp; electronics<br>
+Lynn Cassiers: vocals</p>
+              <p class="album-credit-group">Pascal Snoeck: recording Les Damnés (Studio Pyramide)<br>
+Augustin Pitrebois: recording Les Parques (Brasserie Illegal)<br>
+Benoît Courribet: mastering</p>
               <p class="album-credit-group">(c) SABAM 2025 Simon Groppe<br>
-Executive producer : Théo Zipper / Simon Groppe</p>
+Théo Zipper, Simon Groppe: executive producer</p>
               <p class="album-credit-group">CTZ011</p>
             </div>
           </div>
@@ -1732,17 +1742,17 @@ Executive producer : Théo Zipper / Simon Groppe</p>
               <p>&quot;Rivières&quot; is a sonic immersion into the inner flows that traverse us, an ode to our often forgotten inner rivers. Playing with the fragility of the moment to let what is present flow and to revel in this freedom. To hold nothing back, let the rivers flow.&quot; - Damien Brassart</p>
               <p>With profound lyricism, &quot;Rivières&quot; explores the dynamics of movement and the ephemeral, blending delicate textures with intense bursts. In the tradition of great piano-less trios, Damien, Jim, and Diogo advocate for a raw and stripped-down sound that gets straight to the point. On one side, we find the energy of Coltrane and the boldness of Ornette, and on the other, the contemporary European spectral expressions, all infused with a breath of Orientalism and mysticism.</p>
               <p>These three musicians lead us into a world where each note is a breath, a shiver, a call to journey.</p>
-              <p class="album-credit-group">Damien Brassart - Soprano saxophone<br>
-Jim Monneau - Double bass<br>
-Diogo Alexandre - Drums</p>
-              <p class="album-credit-group">Recording: Pascal Snoeck (Studio Pyramide)<br>
-Mixing &amp; Mastering: Benoît Courribet<br>
-Compositions: Damien Brassart<br>
-Painting: Guillaume Lebelle<br>
-Photography: Chris Bulté</p>
+              <p class="album-credit-group">Damien Brassart: soprano saxophone<br>
+Jim Monneau: double bass<br>
+Diogo Alexandre: drums</p>
+              <p class="album-credit-group">Pascal Snoeck: recording (Studio Pyramide)<br>
+Benoît Courribet: mixing &amp; mastering<br>
+Damien Brassart: compositions<br>
+Guillaume Lebelle: painting<br>
+Chris Bulté: photography</p>
               <p class="album-credit-group">(c) SABAM 2025 Damien Brassart<br>
 (c) ADAGP 2025 Guillaume Lebelle<br>
-Executive Producer: Théo Zipper</p>
+Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ010</p>
             </div>
           </div>
@@ -1775,17 +1785,17 @@ Executive Producer: Théo Zipper</p>
             <h2>About / credits</h2>
             <div class="album-original">
               <p>A visceral outcry against the limitations of society, a raw and uncompromised sound to celebrate alterity.</p>
-              <p class="album-credit-group">Théo Zipper - Bass, guitar, moog &amp; noise<br>
-Aristide d&#x27;Agostino - Trumpet<br>
-Abel Jednak - Alto saxophone<br>
-Simon Groppe - Rhodes<br>
-Lucas Vanderputten - Drums</p>
-              <p class="album-credit-group">Rudy Coclet - Recording<br>
-Benoit Courribet - Mixing &amp; mastering<br>
+              <p class="album-credit-group">Théo Zipper: bass, guitar, moog &amp; noise<br>
+Aristide d&#x27;Agostino: trumpet<br>
+Abel Jednak: alto saxophone<br>
+Simon Groppe: rhodes<br>
+Lucas Vanderputten: drums</p>
+              <p class="album-credit-group">Rudy Coclet: recording<br>
+Benoît Courribet: mixing &amp; mastering<br>
 Recorded at Studio Pyramide, Brussels<br>
 December 2023</p>
               <p class="album-credit-group">(c) SABAM 2024<br>
-Executive producer : Théo Zipper</p>
+Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ008</p>
             </div>
           </div>
@@ -1819,9 +1829,9 @@ Executive producer : Théo Zipper</p>
             <div class="album-original">
               <p>&quot;For years, I have been collecting, documenting, and cataloging different sound materials. Studio outtakes, stolen conversations, noises from various environments, whether urban or rural. In parallel, I maintain several notebooks that gather phrases from my friends—ordinary phrases that sometimes reveal obscure confessions, filled with as much sadness as humor. The combination of these two elements, sound and literature, inspired the creation of the miniatures assembled in this piece.</p>
               <p>I humbly seek to continue the idea that music is not exclusively viable within the framework of pre-established melodic and rhythmic systems. Creating a piece solely based on raw sounds, discarded materials, things meant for oblivion, was a beautiful and enriching experience. This creation is dedicated to Beatriz Ferreyra.&quot; – TZ</p>
-              <p class="album-credit-group">Théo Zipper - sound material, recording, processing, electric guitar, moog, voice, mixing, artistic direction</p>
+              <p class="album-credit-group">Théo Zipper: sound material, recording, processing, electric guitar, moog, voice, mixing, artistic direction</p>
               <p class="album-credit-group">(c) SABAM 2024<br>
-Executive producer : Théo Zipper</p>
+Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ009</p>
             </div>
           </div>
@@ -1855,12 +1865,12 @@ Executive producer : Théo Zipper</p>
             <h2>About / credits</h2>
             <div class="album-original">
               <p>Following the invitation of the RésoNuances festival, Raby and Zipper meet just a few hours before taking the stage. They perform without rehearsal or any previously established musical material. The result is a powerful recording that highlights two improvisers who, on that evening, delivered a music with a dystopian, electric, and uncompromising atmosphere to the ears of the audience.</p>
-              <p class="album-credit-group">Fred Raby – Drums, modular setup, objects, mixing, mastering<br>
-Théo Zipper – Electric guitar, electronics</p>
+              <p class="album-credit-group">Fred Raby: drums, modular setup, objects, mixing, mastering<br>
+Théo Zipper: electric guitar, electronics</p>
               <p class="album-credit-group">Recorded live on July 12, 2024, at the RésoNuances festival.</p>
               <p>Thanks to Stann Duguet and the entire festival team.</p>
               <p class="album-credit-group">(c) SABAM 2024<br>
-Executive producer : Théo Zipper</p>
+Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ007</p>
             </div>
           </div>
@@ -1892,14 +1902,14 @@ Executive producer : Théo Zipper</p>
           <div class="album-block">
             <h2>Credits</h2>
             <div class="album-original">
-              <p class="album-credit-group">Simon Groppe - Piano<br>
-Manolo Cabras - Bass<br>
-Marek Patrman - Drums</p>
-              <p class="album-credit-group">Cyrille Obermüller - Recording<br>
-Manolo Cabras - Mixing<br>
+              <p class="album-credit-group">Simon Groppe: piano<br>
+Manolo Cabras: bass<br>
+Marek Patrman: drums</p>
+              <p class="album-credit-group">Cyrille Obermüller: recording<br>
+Manolo Cabras: mixing<br>
 Recorded à la Conserve, Leuven</p>
               <p class="album-credit-group">(c) SABAM 2024<br>
-Executive producer : Théo Zipper / Simon Groppe</p>
+Théo Zipper, Simon Groppe: executive producer</p>
               <p class="album-credit-group">CTZ006</p>
             </div>
           </div>
@@ -1932,12 +1942,12 @@ Executive producer : Théo Zipper / Simon Groppe</p>
             <h2>About / credits</h2>
             <div class="album-original">
               <p>Simon Groppe follows up on his debut solo album &quot;Momente&quot;. Recorded a few months ago at Werkplaats Walter, &quot;Live at Walter&quot; features two expansive improvised pieces. Diving I &amp; II document the initiatory plunge of one of the most adventurous pianists of his generation.</p>
-              <p class="album-credit-group">Simon Groppe – Piano</p>
-              <p class="album-credit-group">Guillaume Desmet – Mixing<br>
-Johannes Bellinck – Recording<br>
+              <p class="album-credit-group">Simon Groppe: piano</p>
+              <p class="album-credit-group">Guillaume Desmet: mixing<br>
+Johannes Bellinck: recording<br>
 Werkplaats Walter, Brussels. November 2023.</p>
               <p class="album-credit-group">(c) SABAM 2024<br>
-Executive producer : Théo Zipper / Simon Groppe</p>
+Théo Zipper, Simon Groppe: executive producer</p>
               <p class="album-credit-group">CTZ005</p>
             </div>
           </div>
@@ -1970,14 +1980,14 @@ Executive producer : Théo Zipper / Simon Groppe</p>
             <h2>About / credits</h2>
             <div class="album-original">
               <p>Recorded in one take at a Brussels jazz club, this recording showcases Théo Zipper and his long-time group, Sauvage. Initially a quintet, the ensemble exceptionally transforms into a fleeting quartet for an intense, without a net concert.</p>
-              <p class="album-credit-group">Abel Jednak - Alto saxophone<br>
-Simon Groppe - Piano<br>
-Lucas Vanderputten - Drums<br>
-Théo Zipper - Bass, composition</p>
-              <p class="album-credit-group">Anthony Gatel – Recording<br>
+              <p class="album-credit-group">Abel Jednak: alto saxophone<br>
+Simon Groppe: piano<br>
+Lucas Vanderputten: drums<br>
+Théo Zipper: bass, composition</p>
+              <p class="album-credit-group">Anthony Gatel: recording<br>
 The Music Village, Brussels. September 2023.</p>
               <p class="album-credit-group">(c) SABAM 2024<br>
-Executive producer : Théo Zipper</p>
+Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ004</p>
             </div>
           </div>
@@ -2011,11 +2021,11 @@ Executive producer : Théo Zipper</p>
             <h2>About / credits</h2>
             <div class="album-original">
               <p>&quot;Momente&quot; recounts key episodes in the life of pianist Simon Groppe. A solitary, introspective suite. A collaborator in projects such as Le Monde Merveilleux de Pépito, Aleph Quintet, and more recently Aka Moon, the musician presents here his first solo performance.</p>
-              <p class="album-credit-group">Simon Groppe - piano</p>
-              <p class="album-credit-group">Guillaume Desmet - mixage &amp; mastering<br>
+              <p class="album-credit-group">Simon Groppe: piano</p>
+              <p class="album-credit-group">Guillaume Desmet: mixage &amp; mastering<br>
 Enregistré à la Conserve, Leuven</p>
               <p class="album-credit-group">(c) SABAM 2024<br>
-Executive producer : Théo Zipper / Simon Groppe</p>
+Théo Zipper, Simon Groppe: executive producer</p>
               <p class="album-credit-group">CTZ003</p>
               <p class="album-credit-group">The threat in the distance<br>
 Internal crisis<br>
@@ -2061,16 +2071,16 @@ Acceptance</p>
           <div class="album-block">
             <h2>Credits</h2>
             <div class="album-original">
-              <p class="album-credit-group">Aristide d&#x27;Agostino – Trumpet<br>
-Abel Jednak – Alto saxophone<br>
-Simon Groppe – Piano &amp; Rhodes<br>
-Lucas Vanderputten – Drums<br>
-Théo Zipper – Bass, composition &amp; mixing</p>
-              <p class="album-credit-group">Benoit Courribet – Mastering<br>
-Guillaume Desmet – Recording<br>
+              <p class="album-credit-group">Aristide d&#x27;Agostino: trumpet<br>
+Abel Jednak: alto saxophone<br>
+Simon Groppe: piano &amp; rhodes<br>
+Lucas Vanderputten: drums<br>
+Théo Zipper: bass, composition &amp; mixing</p>
+              <p class="album-credit-group">Benoît Courribet: mastering<br>
+Guillaume Desmet: recording<br>
 Jazz Station, Brussels. April 2022.</p>
               <p class="album-credit-group">(c) SABAM 2023<br>
-Executive producer : Théo Zipper</p>
+Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ002</p>
             </div>
           </div>
@@ -2112,10 +2122,10 @@ Executive producer : Théo Zipper</p>
             <h2>About / credits</h2>
             <div class="album-original">
               <p>Always on the edge of uncharted territory, Théo Zipper sets aside his bass for an album and presents his first creation for electric guitar. Entirely improvised, this album lies at the crossroads of free improvisation, ambient, and spectral soundscapes.</p>
-              <p class="album-credit-group">Théo Zipper - guitar &amp; noise</p>
-              <p class="album-credit-group">Benoit Courribet – mastering</p>
+              <p class="album-credit-group">Théo Zipper: guitar &amp; noise</p>
+              <p class="album-credit-group">Benoît Courribet: mastering</p>
               <p class="album-credit-group">© SABAM 2023<br>
-Executive Producer: Théo Zipper</p>
+Théo Zipper: executive producer</p>
               <p class="album-credit-group">CTZ001</p>
             </div>
           </div>
